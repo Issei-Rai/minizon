@@ -1,0 +1,26 @@
+class User < ApplicationRecord
+    before_validation :set_full_name
+    has_secure_password
+
+    # バリデーション
+    validates :business_name,
+        presence: true
+        length: { minimum: 2, maximum: 20, allow_blank: true },
+        uniqueness: { case_sensitive: false }
+    validates :family_name, presence: true
+    validates :given_name, presence: true
+    validates :email, presence: true, uniqueness: true
+    validates :phonenumber, presence: true
+    validates :address, presence: true
+    attr_accessor :current_password
+    validates :password, presence: {if: :current_password }
+
+
+
+
+    private
+
+    def set_full_name
+        self.full_name = [family_name, given_name].compact.join(" ") if family_name.present? && given_name.present?
+    end
+end

@@ -1,0 +1,11 @@
+<h1><%= @user.business_name %> の詳細</h1>
+
+<p><strong>フルネーム:</strong> <%= @user.full_name %></p>
+<p><strong>姓:</strong> <%= @user.family_name %></p>
+<p><strong>名:</strong> <%= @user.given_name %></p>
+<p><strong>メールアドレス:</strong> <%= @user.email %></p>
+<p><strong>電話番号:</strong> <%= @user.phonenumber %></p>
+<p><strong>住所:</strong> <%= @user.address %></p>
+<p><strong>会員状態:</strong> <%= @user.status == 1 ? '購入者' : '出品者' %></p>
+
+<%= link_to '戻る', admin_users_path %>

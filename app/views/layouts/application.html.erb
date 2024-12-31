@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Minizon</title>
+    <title><%= @page_title || "Minizon" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -11,6 +11,41 @@
   </head>
 
   <body>
-    <%= yield %>
+    <div id="container">
+        <header>
+          <nav>
+            <ul>
+            <% if current_user %>
+              <li><%= link_to 'ホーム', root_path %></li>
+              <li>こんにちは、<%= current_user.business_name %> さん</li>
+              <li><%= link_to 'マイアカウント', account_path %></li>
+              <li><%= link_to 'ログアウト', logout_path, method: :delete %></li>
+            <% elsif current_admin %>
+              <li><%= link_to '管理者TOP', admin_root_path %></li>
+              <li><%= link_to 'アカウント管理', admin_users_path %></li>
+              <li><%= link_to 'ログアウト', logout_path, method: :delete %></li>
+            <% else %>
+              <li><%= link_to 'ログイン', login_path %></li>
+            <% end %>
+            </ul>
+          </nav>
+        </header>
+
+      <main>
+      <% flash.each do |key, message| %>
+        <p class="<%= key %>"><%= message %></p>
+      <% end %>
+
+        <%= yield %>
+      </main>
+
+      <aside id="sidebar">
+        
+      </aside>
+
+      <footer>
+        
+      </footer>
+    </div>
   </body>
 </html>

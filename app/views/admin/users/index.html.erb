@@ -1,0 +1,71 @@
+<!-- app/views/admin/users.html.erb -->
+<h1>アカウント一覧</h1>
+
+<%= link_to "管理者一覧", admin_admins_path %>
+
+<%= form_with url: admin_users_path, method: :get, local: true do |form| %>
+  <div>
+    <%= form.label :business_name, "ビジネス名" %>
+    <%= form.text_field :business_name, value: params[:business_name] %>
+  </div>
+
+  <div>
+    <%= form.label :email, "メールアドレス" %>
+    <%= form.text_field :email, value: params[:email] %>
+  </div>
+
+  <div>
+    <%= form.label :phonenumber, "電話番号" %>
+    <%= form.text_field :phonenumber, value: params[:phonenumber] %>
+  </div>
+
+  <div>
+    <%= form.submit "検索" %>
+  </div>
+<% end %>
+
+<% if @users && @users.any? %>
+  <h2>検索結果</h2>
+  <p>現在の検索条件:
+    <% if params[:business_name].present? %>
+      ビジネス名: <%= params[:business_name] %>
+    <% end %>
+    <% if params[:email].present? %>
+      メールアドレス: <%= params[:email] %>
+    <% end %>
+    <% if params[:phonenumber].present? %>
+      電話番号: <%= params[:phonenumber] %>
+    <% end %>
+  </p>
+  
+  <table>
+    <thead>
+      <tr>
+        <th>ビジネス名</th>
+        <th>フルネーム</th>
+        <th>メールアドレス</th>
+        <th>電話番号</th>
+        <th>会員状態</th>
+        <th>操作</th> <!-- 操作カラム追加 -->
+      </tr>
+    </thead>
+    <tbody>
+      <% @users.each do |user| %>
+        <tr>
+          <td><%= user.business_name %></td>
+          <td><%= user.full_name %></td>
+          <td><%= user.email %></td>
+          <td><%= user.phonenumber %></td>
+          <td><%= user.status == 1 ? '購入者' : '出品者' %></td>
+          <td>
+            <%= link_to '詳細', admin_user_path(user) %> |
+            <%= link_to '削除', admin_user_path(user), method: :delete, data: { confirm: '本当に削除しますか？' } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+<% else %>
+  <p>該当するユーザーは見つかりませんでした。</p>
+<% end %>

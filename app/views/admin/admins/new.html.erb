@@ -1,0 +1,47 @@
+<% @page_title = "管理者新規登録" %>
+
+<h1><%= @page_title %></h1>
+
+<%= form_with model: @admin, url: admin_admins_path, method: :post, local: true do |form| %>
+    <%= render "shared/errors", obj: @admin %>
+    <div>
+        <%= form.label :family_name, "性" %>
+        <%= form.text_field :family_name %>
+    </div>
+
+    <div>
+        <%= form.label :given_name, "名" %>
+        <%= form.text_field :given_name %>
+    </div>
+
+    <div>
+        <%= form.label :email, "メールアドレス" %>
+        <%= form.email_field :email %>
+    </div>
+
+    <div>
+        <%= form.label :phonenumber, "電話番号" %>
+        <%= form.text_field :phonenumber %>
+    </div>
+
+    <div>
+        <%= form.label :address, "住所" %>
+        <%= form.text_field :address %>
+    </div>
+
+    <div>
+        <%= form.label :password, "パスワード" %>
+        <%= form.password_field :password %>
+    </div>
+
+    <div>
+        <%= form.label :password_confirmation, "パスワード確認" %>
+        <%= form.password_field :password_confirmation %>
+    </div>
+
+    <div>
+        <%= form.submit "登録" %>
+    </div>
+<% end %>
+<%= link_to '戻る', admin_admins_path %>
+

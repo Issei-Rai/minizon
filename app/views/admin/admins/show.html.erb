@@ -1,0 +1,13 @@
+<% @page_title = "管理者詳細" %>
+
+<h1><%= @page_title %></h1>
+
+<p><strong>姓:</strong> <%= @admin.family_name %></p>
+<p><strong>名:</strong> <%= @admin.given_name %></p>
+<p><strong>メールアドレス:</strong> <%= @admin.email %></p>
+<p><strong>電話番号:</strong> <%= @admin.phonenumber %></p>
+<p><strong>住所:</strong> <%= @admin.address %></p>
+
+<%= link_to 'アカウント情報編集', edit_admin_admin_path(@admin) %> |
+<%= link_to "パスワード変更", edit_admin_admin_password_path(@admin) %> |
+<%= link_to '戻る', admin_admins_path %>

@@ -1,0 +1,27 @@
+<h1>アカウント詳細</h1>
+
+<table>
+    <tr>
+        <th>本名</th>
+        <td><%= @user.full_name %></td>
+    </tr>
+    <tr>
+        <th>ビジネス名</th>
+        <td><%= @user.business_name %></td>
+    </tr>
+    <tr>
+        <th>メールアドレス</th>
+        <td><%= @user.email %></td>
+    </tr>
+    <tr>
+        <th>住所</th>
+        <td><%= @user.address %></td>
+        </tr>
+    <tr>
+        <th>電話番号</th>
+        <td><%= @user.phonenumber %></td>
+    </tr>
+</table>
+
+<%= link_to 'アカウント情報編集', edit_account_path %> |
+<%= link_to 'パスワード変更', edit_password_path %>

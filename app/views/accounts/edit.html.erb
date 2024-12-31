@@ -1,0 +1,12 @@
+<% @page_title = "アカウント情報編集" %>
+
+<h1><%= @page_title %></h1>
+
+<%= form_for @user, as: "account", url: :account do |form| %>
+    <%= render "shared/form", form: form %>
+    <div class="actions">
+    <%= form.submit "変更する" %>
+  </div>
+<% end %>
+
+<div class="toolbar"><%= link_to "アカウントの詳細に戻る", account_path %></div>

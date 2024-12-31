@@ -1,0 +1,31 @@
+<% @page_title = "管理者一覧" %>
+
+<h1><%= @page_title %></h1>
+
+<%= link_to '新規管理者追加', new_admin_admin_path %>
+
+
+<table>
+  <thead>
+    <tr>
+      <th>フルネーム</th>
+      <th>メールアドレス</th>
+      <th>電話番号</th>
+      <th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @admins.each do |admin| %>
+      <tr>
+        <td><%= admin.full_name %></td>
+        <td><%= admin.email %></td>
+        <td><%= admin.phonenumber %></td>
+        <td>
+          <%= link_to '詳細', admin_admin_path(admin) %> |
+          <%= link_to '削除', admin_admin_path(admin), method: :delete, data: { confirm: '本当に削除しますか？' } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
