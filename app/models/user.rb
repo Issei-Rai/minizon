@@ -2,9 +2,13 @@ class User < ApplicationRecord
     before_validation :set_full_name
     has_secure_password
 
-    # バリデーション
+    has_many :favorite_users
+    has_many :favorites, through: :favorite_users, source: :favorite_user
+
+    has_many :items, dependent: :destroy
+
     validates :business_name,
-        presence: true
+        presence: true,
         length: { minimum: 2, maximum: 20, allow_blank: true },
         uniqueness: { case_sensitive: false }
     validates :family_name, presence: true

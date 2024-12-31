@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_12_23_080751) do
+ActiveRecord::Schema[7.0].define(version: 2024_12_31_182147) do
   create_table "admins", force: :cascade do |t|
     t.string "full_name"
     t.string "family_name", null: false
@@ -21,6 +21,38 @@ ActiveRecord::Schema[7.0].define(version: 2024_12_23_080751) do
     t.string "phonenumber", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "categories", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "favorite_users", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "favorite_user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["favorite_user_id"], name: "index_favorite_users_on_favorite_user_id"
+    t.index ["user_id", "favorite_user_id"], name: "index_favorite_users_on_user_id_and_favorite_user_id", unique: true
+    t.index ["user_id"], name: "index_favorite_users_on_user_id"
+  end
+
+  create_table "items", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "category_id", null: false
+    t.string "name", null: false
+    t.string "code"
+    t.integer "stock", default: 1, null: false
+    t.string "description"
+    t.boolean "new", null: false
+    t.integer "status", default: 1, null: false
+    t.integer "price", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_items_on_category_id"
+    t.index ["user_id"], name: "index_items_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|

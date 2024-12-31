@@ -25,3 +25,16 @@
 
 <%= link_to 'アカウント情報編集', edit_account_path %> |
 <%= link_to 'パスワード変更', edit_password_path %>
+
+<h2>お気に入りの出品者</h2>
+<% if current_user.favorites.any? %>
+  <ul>
+    <% current_user.favorites.each do |favorite_user| %>
+      <li>
+        <%= link_to favorite_user.business_name, user_path(favorite_user) %> <!-- 出品者の詳細ページへのリンク -->
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>お気に入りの出品者はまだいません。</p>
+<% end %>

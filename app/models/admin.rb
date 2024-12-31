@@ -2,7 +2,6 @@ class Admin < ApplicationRecord
     before_validation :set_full_name
     has_secure_password
 
-    # バリデーション
     validates :family_name, presence: true
     validates :given_name, presence: true
     validates :email, presence: true, uniqueness: true

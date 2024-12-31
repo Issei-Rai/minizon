@@ -21,7 +21,7 @@ class Admin::AdminsController < Admin::Base
         end
     
         def edit
-        @admin = Admin.find(params[:id])
+            @admin = Admin.find(params[:id])
         end
     
         def update

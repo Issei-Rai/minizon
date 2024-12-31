@@ -1,0 +1,29 @@
+<h2><%= @user.business_name %> さんの出品商品</h2>
+
+<% if current_user && !current_admin && current_user != @user %> <!-- 自身のアカウントではない場合のみ表示 -->
+  <% if current_user.favorites.exists?(@user.id) %>
+    ★ <!-- お気に入りに登録されている場合 -->
+    <%= link_to 'お気に入り解除', user_favorite_path(@user), method: :delete, class: 'btn btn-danger' %>
+  <% else %>
+    ☆ <!-- お気に入り登録されていない場合 -->
+    <%= link_to 'お気に入り登録', user_favorite_path(@user), method: :post, class: 'btn btn-primary' %>
+  <% end %>
+<% elsif current_user && !current_admin %>
+  <!-- ログインしていて Admin でない場合 -->
+<% else %>
+  <% unless current_admin %> <!-- Admin ではない場合にのみ表示 -->
+    <%= link_to 'ログインしてお気に入り登録', login_path, class: 'btn btn-secondary' %>
+  <% end %>
+<% end %>
+
+<ul>
+  <% if @items.present? %>
+    <% @items.each do |item| %>
+      <li><%= link_to item.name, item_path(item) %></li>
+    <% end %>
+  <% else %>
+    <p>現在、出品している商品はありません。</p>
+  <% end %>
+</ul>
+
+<%= link_to '戻る', search_path(query: session[:query], search_type: session[:search_type], user_id: @user.id), class: 'btn btn-secondary' %>

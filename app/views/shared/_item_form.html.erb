@@ -1,0 +1,41 @@
+<%= render "shared/errors", obj: @item %>
+
+<div>
+<%= form.label :name, "商品名" %>
+<%= form.text_field :name, class: "form-control" %>
+</div>
+
+<div>
+<%= form.label :code, "型番" %>
+<%= form.text_field :code, class: "form-control" %>
+</div>
+
+<div>
+<%= form.label :stock, "在庫数" %>
+<%= form.number_field :stock, class: "form-control", min: 0 %>
+</div>
+
+<div>
+<%= form.label :new, "新品" %>
+<%= form.check_box :new, class: "form-check-input" %>
+</div>
+
+<div>
+<%= form.label :status, "出品状態" %>
+<%= form.select :status, [['出品中', 1], ['出品停止', 2]], { include_blank: false }, class: "form-control" %>
+</div>
+
+<div>
+<%= form.label :price, "商品価格（税込み）" %>
+<%= form.number_field :price, class: "form-control", min: 0 %>
+</div>
+
+<div>
+<%= form.label :description, "商品説明" %>
+<%= form.text_area :description, class: "form-control" %>
+</div>
+
+<div>
+<%= form.label :category_id, "カテゴリー" %>
+<%= form.collection_select :category_id, Category.all, :id, :name, prompt: "カテゴリーを選択", class: "form-control" %>
+</div>

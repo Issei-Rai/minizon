@@ -11,7 +11,12 @@ class SessionsController < ApplicationController
       # ユーザーが一般ユーザーか管理者かを判定
       if @user && @user.authenticate(params[:password])
         session[:user_id] = @user.id
-        redirect_to root_path, notice: '一般ユーザーとしてログインしました！'
+        # ユーザーのstatusに基づいてリダイレクト
+        if @user.status == 1
+            redirect_to root_path  # 購入者向けTOP画面へ
+        elsif @user.status == 2
+            redirect_to seller_top_path  # 出品者向けTOP画面へ
+        end
       elsif @admin && @admin.authenticate(params[:password])
         session[:admin_id] = @admin.id
         redirect_to admin_root_path, notice: '管理者としてログインしました！'

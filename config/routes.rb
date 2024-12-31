@@ -1,14 +1,27 @@
 Rails.application.routes.draw do
-  root "users#index"
+  root "users#top"
+  get 'seller_top', to: 'users#seller_top'
   resource :account, only: [:show, :edit, :update, :new, :create, :destroy]
   
+  resources :users, only: [:show] do
+    resource :favorite, only: [:create, :destroy]
+  end
+  
+
+  resources :items, only: [:index, :show]
+  resources :seller_items, only: [:index, :new, :create, :edit, :update, :destroy]
+
   namespace :admin do
     root "top#index"
     resources :users, only: [:index, :show, :destroy] # ユーザー管理
     resources :admins, only: [:index, :show, :new, :create, :edit, :update, :destroy] do
       resource :password, only: [:edit, :update], controller: 'passwords', path: 'password'
     end
+    resources :categories
   end
+
+  get 'search', to: 'search#index', as: 'search'
+
   get 'login', to: 'sessions#new'
   post 'login', to: 'sessions#create'
   delete 'logout', to: 'sessions#destroy'

@@ -1,0 +1,17 @@
+<% if @users.present? %>
+  <h2>出品者一覧</h2>
+  <ul>
+    <% @users.each do |user| %>
+      <li><%= link_to user.business_name, user_path(user) %></li> <!-- 詳細ページへのリンク -->
+    <% end %>
+  </ul>
+<% elsif @items.present? %>
+  <h2>商品一覧</h2>
+  <ul>
+    <% @items.each do |item| %>
+      <li><%= link_to item.name, item_path(item) %></li> <!-- 詳細ページへのリンク -->
+    <% end %>
+  </ul>
+<% else %>
+  <p>検索結果が見つかりませんでした。</p>
+<% end %>

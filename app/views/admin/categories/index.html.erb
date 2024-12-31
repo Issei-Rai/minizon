@@ -1,0 +1,25 @@
+<h1>カテゴリー一覧</h1>
+
+<%= link_to "新しいカテゴリーを追加", new_admin_category_path, class: "btn btn-primary" %>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>カテゴリー名</th>
+      <th>操作</th> <!-- 操作タブ -->
+    </tr>
+  </thead>
+  <tbody>
+    <% @categories.each do |category| %>
+      <tr>
+        <td><%= category.id %></td>
+        <td><%= category.name %></td>
+        <td>
+            <%= link_to "編集", edit_admin_category_path(category) %> |
+            <%= link_to "削除", admin_category_path(category), method: :delete, data: { confirm: "本当に削除しますか？" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

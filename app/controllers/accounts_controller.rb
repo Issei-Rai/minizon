@@ -1,5 +1,5 @@
 class AccountsController < ApplicationController
-    before_action :require_user_logged_in, except: [:new, :create]
+    before_action :login_required, except: [:new, :create]
   
 
     def new
@@ -42,10 +42,6 @@ class AccountsController < ApplicationController
         reset_session # ログアウト処理
         redirect_to root_path, notice: 'アカウントを削除しました。'
     end
-  
-    private  
-    def require_user_logged_in
-      redirect_to login_path, alert: 'ログインが必要です。' unless current_user
-    end
+
   end
   

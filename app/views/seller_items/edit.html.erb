@@ -1,0 +1,8 @@
+<h1>商品編集</h1>
+
+<%= form_with(model: @item, local: true) do |form| %>
+    <%= render "shared/item_form", form: form %>
+    <%= form.submit "更新", class: "btn btn-primary" %>
+<% end %>
+
+<%= link_to '戻る', seller_items_path, class: 'btn btn-secondary' %>
