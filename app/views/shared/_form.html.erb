@@ -39,4 +39,6 @@
       <%= form.label :password_confirmation, "パスワード確認" %>
       <%= form.password_field :password_confirmation %>
     </div>
+      <%= form.label :status, "会員種別" %>
+      <%= form.select :status, [['購入者', 1], ['出品者', 2]], prompt: "選択してください" %>
   <% end %>

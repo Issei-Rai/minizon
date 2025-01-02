@@ -1,12 +1,14 @@
 class ApplicationController < ActionController::Base
+    before_action :update_expiration_time
+
     helper_method :current_user, :current_admin
   
     def current_user
-      @current_user ||= User.find(session[:user_id]) if session[:user_id]
-    end
+        @current_user ||= User.find_by(id: cookies.signed[:user_id]) if cookies.signed[:user_id]
+      end
   
     def current_admin
-      @current_admin ||= Admin.find(session[:admin_id]) if session[:admin_id]
+      @current_admin ||= Admin.find_by(id: cookies.signed[:admin_id]) if cookies.signed[:admin_id]
     end
   
     def logged_in_user?
@@ -34,6 +36,25 @@ class ApplicationController < ActionController::Base
     private def login_required
         raise LoginRequired unless current_user || current_admin
     end
+
+    private
+
+    def update_expiration_time
+      if cookies.signed[:user_id]
+        cookies.signed[:user_id] = {
+          value: cookies.signed[:user_id],
+          expires: 1.hour.from_now
+        }
+      end
+    
+      if cookies.signed[:admin_id]
+        cookies.signed[:admin_id] = {
+          value: cookies.signed[:admin_id],
+          expires: 1.hour.from_now
+        }
+      end
+    end
+
 
     private def rescue_bad_request(exception)
         render "errors/bad_request", status: 400, layout: "error",

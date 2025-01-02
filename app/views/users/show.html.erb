@@ -25,5 +25,4 @@
     <p>現在、出品している商品はありません。</p>
   <% end %>
 </ul>
-
-<%= link_to '戻る', search_path(query: session[:query], search_type: session[:search_type], user_id: @user.id), class: 'btn btn-secondary' %>
+<%= link_to '戻る', search_path(query: session[:query], search_type: 'users', user_id: @user.id), class: 'btn btn-secondary' %>

@@ -1,6 +1,7 @@
 class Admin < ApplicationRecord
-    before_validation :set_full_name
     has_secure_password
+    before_validation :set_full_name
+
 
     validates :family_name, presence: true
     validates :given_name, presence: true

@@ -1,0 +1,14 @@
+<h1>注文確認</h1>
+
+<p>注文ID: <%= @order.id %></p>
+<p>注文金額: <%= @order.total_price %>円</p>
+
+<h2>注文内容</h2>
+<ul>
+  <% @order.order_items.each do |order_item| %>
+    <li>
+      <%= order_item.item.name %> - <%= order_item.quantity %> 個
+      小計: <%= order_item.total_price %>円
+    </li>
+  <% end %>
+</ul>

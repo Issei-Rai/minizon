@@ -6,10 +6,15 @@ Rails.application.routes.draw do
   resources :users, only: [:show] do
     resource :favorite, only: [:create, :destroy]
   end
-  
+
+
+  resource :cart, only: [:show] do
+    post 'add', to: 'carts#add' , as: 'add'
+  end
+  resources :orders, only: [:new, :create, :show]
 
   resources :items, only: [:index, :show]
-  resources :seller_items, only: [:index, :new, :create, :edit, :update, :destroy]
+  resources :sellera_items, only: [:index, :new, :create, :edit, :update, :destroy]
 
   namespace :admin do
     root "top#index"

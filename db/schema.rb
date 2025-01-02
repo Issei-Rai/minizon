@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_12_31_182147) do
+ActiveRecord::Schema[7.0].define(version: 2025_01_01_145028) do
   create_table "admins", force: :cascade do |t|
     t.string "full_name"
     t.string "family_name", null: false
@@ -21,6 +21,25 @@ ActiveRecord::Schema[7.0].define(version: 2024_12_31_182147) do
     t.string "phonenumber", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "cart_items", force: :cascade do |t|
+    t.integer "cart_id", null: false
+    t.integer "item_id", null: false
+    t.integer "quantity", default: 1, null: false
+    t.integer "price", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["cart_id"], name: "index_cart_items_on_cart_id"
+    t.index ["item_id"], name: "index_cart_items_on_item_id"
+  end
+
+  create_table "carts", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "price", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_carts_on_user_id"
   end
 
   create_table "categories", force: :cascade do |t|
@@ -55,6 +74,27 @@ ActiveRecord::Schema[7.0].define(version: 2024_12_31_182147) do
     t.index ["user_id"], name: "index_items_on_user_id"
   end
 
+  create_table "order_items", force: :cascade do |t|
+    t.integer "item_id", null: false
+    t.integer "order_id", null: false
+    t.integer "quantity", default: 1, null: false
+    t.integer "price", default: 0, null: false
+    t.integer "delivery", default: 1, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["item_id"], name: "index_order_items_on_item_id"
+    t.index ["order_id"], name: "index_order_items_on_order_id"
+  end
+
+  create_table "orders", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "quantity", default: 0, null: false
+    t.integer "total_price", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_orders_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "full_name"
     t.string "business_name", null: false
@@ -67,6 +107,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_12_31_182147) do
     t.integer "status", default: 1, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["email", "status"], name: "index_users_on_email_and_status", unique: true
   end
 
 end

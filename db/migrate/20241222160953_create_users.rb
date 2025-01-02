@@ -12,5 +12,6 @@ class CreateUsers < ActiveRecord::Migration[7.0]
       t.integer :status, null: false, default: 1 #会員状態(購入者:1 出品者:2)
       t.timestamps
     end
+    add_index :users, [:email, :status], unique: true
   end
 end

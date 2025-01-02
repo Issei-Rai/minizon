@@ -1,11 +1,15 @@
 class User < ApplicationRecord
-    before_validation :set_full_name
     has_secure_password
+    before_validation :set_full_name
+
 
     has_many :favorite_users
     has_many :favorites, through: :favorite_users, source: :favorite_user
 
     has_many :items, dependent: :destroy
+    has_one :cart
+    has_many :orders
+
 
     validates :business_name,
         presence: true,
@@ -13,7 +17,7 @@ class User < ApplicationRecord
         uniqueness: { case_sensitive: false }
     validates :family_name, presence: true
     validates :given_name, presence: true
-    validates :email, presence: true, uniqueness: true
+    validates :email, presence: true, uniqueness: { scope: :status, message: "この会員種別では既に登録されています" }
     validates :phonenumber, presence: true
     validates :address, presence: true
     attr_accessor :current_password

@@ -4,4 +4,14 @@
 <p>在庫数: <%= @item.stock %></p>
 <p>カテゴリー: <%= @item.category.name %></p>
 
+<%= form_with url: add_cart_path, method: :post, local: true do |f| %>
+    <%= f.hidden_field :item_id, value: @item.id %>
+    <div>
+      <%= f.label :quantity, '数量' %>
+      <%= f.number_field :quantity, value: 1, min: 1, max: @item.stock, class: 'form-control', required: true %>
+    </div>
+    <%= f.submit 'カートに追加', class: 'btn btn-primary' %>
+<% end %>
+  
+
 <%= link_to '戻る', request.referer, class: 'btn btn-secondary' %>
