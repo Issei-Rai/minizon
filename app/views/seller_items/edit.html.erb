@@ -1,6 +1,6 @@
 <h1>商品編集</h1>
 
-<%= form_with(model: @item, local: true) do |form| %>
+<%= form_with(model: @item, url: seller_item_path(@item), method: :patch, local: true) do |form| %>
     <%= render "shared/item_form", form: form %>
     <%= form.submit "更新", class: "btn btn-primary" %>
 <% end %>

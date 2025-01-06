@@ -1,0 +1,50 @@
+<h1>注文履歴</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>注文番号</th>
+      <th>注文日</th>
+      <th>合計金額</th>
+      <th>注文内容</th>
+      <th>配送状況</th>
+      <th>配送先住所</th>
+      <th>詳細</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @orders.each do |order| %>
+      <tr>
+        <td><%= order.id %></td>
+        <td><%= order.created_at.strftime("%Y-%m-%d") %></td>
+        <td><%= number_to_currency(order.total_price, unit: "¥", precision: 0) %></td>
+        <td>
+          <% order.order_items.each do |order_item| %>
+            <%= link_to order_item.item.name, item_path(order_item.item) %>（<%= order_item.quantity %>個）<br>
+          <% end %>
+        </td>
+        <td>
+          <% order.order_items.each do |order_item| %>
+            <% if order_item.delivery == 1 %>
+                <%= "配送準備中" %><br>
+            <% elsif order_item.delivery == 2 %>
+                <%= "配送完了" %><br>
+            <% elsif order_item.delivery == 3 %>
+                <%= "キャンセル" %><br>
+            <% elsif order_item.delivery == 4 %>
+                <%= "返品中" %><br>
+            <% elsif order_item.delivery == 5 %>
+                <%= "返品完了" %><br>  
+            <% else %>
+                <%= "状態不明" %>
+            <% end %>
+          <% end %>
+        </td>
+        <td>
+            <%= order.new_address.present? ? order.new_address : order.address %>
+        </td>
+        <td><%= link_to '詳細', order_path(order) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

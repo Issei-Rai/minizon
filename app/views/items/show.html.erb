@@ -1,17 +1,24 @@
 <h1><%= @item.name %></h1>
-<p><%= @item.description %></p>
+<p>画像</p>
+<p>商品説明: <%= @item.description.present? ? @item.description : '--' %></p>
 <p>価格: <%= @item.price %>円</p>
 <p>在庫数: <%= @item.stock %></p>
 <p>カテゴリー: <%= @item.category.name %></p>
+<p>型番: <%= @item.code.present? ? @item.code : '--' %></p>
+<p>新品状態: <%= @item.new ? '新品' : '中古' %></p>
+<p>出品者: <%= link_to @user.business_name, user_path(@user) %></p>
 
-<%= form_with url: add_cart_path, method: :post, local: true do |f| %>
+<% if current_user && current_user.status == 1 %>
+  <%= form_with url: add_cart_path, method: :post, local: true do |f| %>
     <%= f.hidden_field :item_id, value: @item.id %>
     <div>
       <%= f.label :quantity, '数量' %>
       <%= f.number_field :quantity, value: 1, min: 1, max: @item.stock, class: 'form-control', required: true %>
     </div>
     <%= f.submit 'カートに追加', class: 'btn btn-primary' %>
+  <% end %>
+<% else %>
+  <p>カートに商品を追加するには、購入者として<%= link_to 'ログイン', login_path %> または <%= link_to '会員登録', new_account_path %> が必要です。</p>
 <% end %>
-  
 
 <%= link_to '戻る', request.referer, class: 'btn btn-secondary' %>

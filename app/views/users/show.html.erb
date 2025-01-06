@@ -25,4 +25,6 @@
     <p>現在、出品している商品はありません。</p>
   <% end %>
 </ul>
-<%= link_to '戻る', search_path(query: session[:query], search_type: 'users', user_id: @user.id), class: 'btn btn-secondary' %>
+
+<%= link_to 'この出品者のほかの商品も見る', search_path(query: session[:query], search_type: 'users', user_id: @user.id), class: 'btn btn-secondary' %>
+<p><%= link_to '戻る', request.referer, class: 'btn btn-secondary' %>

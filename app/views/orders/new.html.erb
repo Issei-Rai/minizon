@@ -1,0 +1,46 @@
+<h1>注文内容確認</h1>
+
+<% if @cart_items.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>商品名</th>
+        <th>数量</th>
+        <th>価格</th>
+        <th>小計</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @cart_items.each do |cart_item| %>
+        <tr>
+          <td><%= cart_item.item.name %></td>
+          <td><%= cart_item.quantity %></td>
+          <td><%= cart_item.item.price %>円</td>
+          <td><%= cart_item.item.price * cart_item.quantity %>円</td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <h3>合計金額: <%= @cart_items.sum { |item| item.item.price * item.quantity } %>円</h3>
+
+  <%= form_with model: @order, local: true do |f| %>
+    <div class="form-group">
+      <%= f.label :address, '現在の住所' %>
+      <%= f.text_field :address, value: current_user.address, disabled: true %>  <!-- ユーザーの現在の住所を表示 -->
+    </div>
+  
+    <div class="form-group">
+      <%= f.label :new_address, '新しい配送先住所' %>
+      <%= f.text_field :new_address, class: 'form-control', placeholder: '新しい住所を入力' %>  <!-- 新しい住所を入力 -->
+    </div>
+  
+    <%= f.submit '注文確定', class: 'btn btn-primary' %>
+  <% end %>
+  
+  
+  
+
+<% else %>
+  <p>カートが空です。</p>
+<% end %>

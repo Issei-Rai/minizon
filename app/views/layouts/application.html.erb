@@ -27,9 +27,11 @@
                     <span class="badge badge-light">0</span>  <!-- カートが空の場合は0を表示 -->
                   <% end %>
                 <% end %></li>
+                <li><%= link_to '注文履歴', orders_path %></li>
               <% elsif current_user && current_user.status == 2 %>
                 <li><%= link_to '出品者トップ', seller_top_path %></li>
                 <li><%= link_to '出品商品管理', seller_items_path %></li>
+                <li><%= link_to "注文管理", manage_orders_path %></li>
 
               <% elsif current_admin %>
                 <!-- 管理者のリンクは削除 -->
@@ -59,12 +61,12 @@
               <div>
                 <%= label_tag :search_type, "検索タイプ" %><br>
                 <%= label_tag nil, "商品" %>
-                <%= radio_button_tag :search_type, 'items', session[:search_type] == 'items' || params[:search_type] == 'items', id: "search_items" %>
+                <%= radio_button_tag :search_type, 'items', (session[:search_type] || params[:search_type] || 'items') == 'items', id: "search_items" %>
                 <%= label_tag nil, "出品者" %>
-                <%= radio_button_tag :search_type, 'users', session[:search_type] == 'users' || params[:search_type] == 'users', id: "search_users" %>
+                <%= radio_button_tag :search_type, 'users', (session[:search_type] || params[:search_type]) == 'users', id: "search_users" %>
               </div>
           
-              <div id="item_search_options" style="<%= params[:search_type] == 'items' ? '' : 'display:none;' %>">
+              <div id="item_search_options" style="<%= (params[:search_type] || 'items') == 'items' ? '' : 'display:none;' %>">
                 <%= label_tag :category_id, "カテゴリー" %>
                 <%= select_tag :category_id, options_from_collection_for_select(Category.all, :id, :name, session[:category_id] || params[:category_id]), include_blank: "すべてのカテゴリー" %>
           
@@ -78,6 +80,7 @@
               <%= submit_tag "検索", class: "btn btn-primary" %>
             </div>
           <% end %>
+          
           <script>
             document.addEventListener("DOMContentLoaded", function() {
               document.querySelectorAll("input[name='search_type']").forEach((input) => {

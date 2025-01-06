@@ -7,14 +7,35 @@ Rails.application.routes.draw do
     resource :favorite, only: [:create, :destroy]
   end
 
-
   resource :cart, only: [:show] do
-    post 'add', to: 'carts#add' , as: 'add'
+    post 'add', to: 'carts#add', as: 'add'
   end
-  resources :orders, only: [:new, :create, :show]
+
+  # 出品者向け注文管理ページへのルート
+  get 'orders/manage_orders', to: 'orders#manage_orders', as: :manage_orders
+  resources :orders do
+    resources :order_items, only: [] do
+      patch 'update_delivery', on: :member # order_items内のupdate_deliveryを定義
+    end
+  end
+  resources :orders do
+    resources :order_items do
+      member do
+        patch :cancel    # 既存のキャンセル
+        patch :return    # 返品リクエスト
+        patch :update_delivery # 出品者による返品完了
+      end
+    end
+  end
+  resources :orders, only: [:new, :create, :show, :index] 
+
+  resources :carts, only: [] do
+    patch :update, on: :member, as: 'update_cart'
+    delete :destroy, on: :member, as: 'delete_cart'
+  end
 
   resources :items, only: [:index, :show]
-  resources :sellera_items, only: [:index, :new, :create, :edit, :update, :destroy]
+  resources :seller_items, only: [:index, :new, :create, :edit, :update, :destroy]
 
   namespace :admin do
     root "top#index"
@@ -32,6 +53,5 @@ Rails.application.routes.draw do
   delete 'logout', to: 'sessions#destroy'
 
   resource :password, only:[:show, :edit, :update]
-  resource :session, only:[:create,:destroy]  
-
+  resource :session, only:[:create, :destroy]
 end

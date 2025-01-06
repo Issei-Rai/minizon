@@ -8,7 +8,7 @@ class CreateItems < ActiveRecord::Migration[7.0]
       t.integer :stock, null: false, default: 1 #在庫数
       t.string :description #商品説明
       t.boolean :new, null: false #新品かどうか
-      t.integer :status, null: false, default: 1 #出品状態 1:出品中 2:出品停止
+      t.integer :status, null: false, default: 1 #出品状態 1:出品中 2:出品停止 
       t.integer :price, null: false #商品価格（税込み）
       t.timestamps
     end

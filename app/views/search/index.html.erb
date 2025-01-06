@@ -16,14 +16,13 @@
     <% @items.each do |item| %>
       <li>
         <%= link_to item.name, item_path(item) %> <!-- 商品詳細ページへのリンク -->
-        （価格: <%= number_to_currency(item.price, unit: "¥") %>, 出品者: <%= link_to item.user.business_name, user_path(item.user) %>）
+        （価格: <%= number_to_currency(item.price, unit: "¥", precision: 0) %>, 出品者: <%= link_to item.user.business_name, user_path(item.user) %>）
       </li>
     <% end %>
   </ul>
 <% end %>
-
 <% if @users.blank? && @items.blank? %>
   <p>検索結果が見つかりませんでした。</p>
 <% end %>
 
-<%= link_to '検索に戻る', root_path, class: 'btn btn-secondary' %>
+<%= link_to 'ホームに戻る', root_path, class: 'btn btn-secondary' %>

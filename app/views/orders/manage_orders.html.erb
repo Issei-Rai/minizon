@@ -1,0 +1,92 @@
+<h1>自分の商品の注文履歴</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>注文番号</th>
+      <th>注文日</th>
+      <th>商品名</th>
+      <th>数量</th>
+      <th>合計金額</th>
+      <th>配送先住所</th>
+      <th>購入者のメールアドレス</th>
+      <th>配送状況</th>
+      <th>配送状況編集</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @orders.each do |order| %>
+      <% has_items = order.order_items.any? { |item| item.item.user_id == current_user.id } %>
+      <% next unless has_items %> <!-- 出品者の商品が含まれない注文は表示しない -->
+
+      <tr>
+        <td><%= order.id %></td>
+        <td><%= order.created_at.strftime("%Y-%m-%d") %></td>
+        <td>
+          <% order.order_items.each do |order_item| %>
+            <% if order_item.item.user_id == current_user.id %>
+              <%= order_item.item.name %><br>
+            <% end %>
+          <% end %>
+        </td>
+        <td>
+          <% order.order_items.each do |order_item| %>
+            <% if order_item.item.user_id == current_user.id %>
+              <%= order_item.quantity %>個<br>
+            <% end %>
+          <% end %>
+        </td>
+        <td>
+          <%= number_to_currency(order.total_price, unit: "¥", precision: 0) %>
+        </td>
+        <td>
+          <%= order.user.address %> <!-- 購入者の配送先住所 -->
+        </td>
+        <td>
+          <%= order.user.email %> <!-- 購入者のメールアドレス -->
+        </td>
+        <td>
+          <% order.order_items.each do |order_item| %>
+            <% if order_item.item.user_id == current_user.id %>
+              <% case order_item.delivery %>
+                <% when 1 %>
+                  <%= "配送準備中" %>
+                <% when 2 %>
+                  <%= "配送完了" %>
+                <% when 3 %>
+                  <%= "キャンセル" %>
+                <% when 4 %>
+                  <%= "返品中" %>
+                <% when 5 %>
+                  <%= "返品完了" %>
+                <% else %>
+                  <%= "状態不明" %>
+              <% end %><br>
+            <% end %>
+          <% end %>
+        </td>
+        <td>
+          <% order.order_items.each do |order_item| %>
+            <% if order_item.item.user_id == current_user.id %>
+              <%= form_with model: order_item, url: update_delivery_order_order_item_path(order, order_item), method: :patch, local: true do |f| %>
+                <% if order_item.delivery == 1 %> <!-- 配送準備中 -->
+                  <%= f.select :delivery, options_for_select(
+                        [['配送準備中', 1], ['配送完了', 2]], order_item.delivery
+                      ), {}, class: 'form-control' %>
+                  <%= f.submit '更新', class: 'btn btn-primary btn-sm' %>
+                <% elsif order_item.delivery == 4 %> <!-- 返品中 -->
+                  <%= f.select :delivery, options_for_select(
+                        [['返品中', 4], ['返品完了', 5]], order_item.delivery
+                      ), {}, class: 'form-control' %>
+                  <%= f.submit '更新', class: 'btn btn-warning btn-sm' %>
+                <% else %>
+                  <%= "処理済み" %>
+                <% end %>
+              <% end %>
+            <% end %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

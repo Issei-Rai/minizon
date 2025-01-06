@@ -1,5 +1,5 @@
 class UsersController < ApplicationController  
-
+    before_action :require_seller, only: [:seller_top]
     def top
     end
 
@@ -12,6 +12,14 @@ class UsersController < ApplicationController
       @items = @user.items
     end
 
+
+    private
+
+    def require_seller  
+        unless seller?
+        raise Forbidden # Forbiddenエラーを発生させる
+        end
+    end
 
 
   end

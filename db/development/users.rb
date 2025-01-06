@@ -26,6 +26,19 @@ seller = User.create!(
   status: 2  # 出品者
 )
 
+seller = User.create!(
+  full_name: '出品者 次郎',
+  business_name: 'seller_example2',
+  family_name: '出品者',
+  given_name: '太郎',
+  email: 'seller2@minizon.com',
+  password: 'minizon!',
+  password_confirmation: 'minizon!',
+  address: '東京都新宿区',
+  phonenumber: '09087654321',
+  status: 2  # 出品者
+)
+
 # 管理者ユーザーの作成
 admin = Admin.create!(
   full_name: '管理者 太郎',

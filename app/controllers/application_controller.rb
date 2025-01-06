@@ -1,11 +1,11 @@
 class ApplicationController < ActionController::Base
     before_action :update_expiration_time
 
-    helper_method :current_user, :current_admin
+    helper_method :current_user, :current_admin, :buyer?, :seller?
   
     def current_user
         @current_user ||= User.find_by(id: cookies.signed[:user_id]) if cookies.signed[:user_id]
-      end
+    end
   
     def current_admin
       @current_admin ||= Admin.find_by(id: cookies.signed[:admin_id]) if cookies.signed[:admin_id]
@@ -17,6 +17,14 @@ class ApplicationController < ActionController::Base
   
     def logged_in_admin?
       current_admin.present?
+    end
+
+    def buyer?
+        current_user.status == 1
+    end
+
+    def seller?
+        current_user.status == 2
     end
 
 

@@ -1,14 +1,59 @@
-<h1>注文確認</h1>
+<h1>注文伝票</h1>
+<p>注文番号: <%= @order.id %></p>
+<h3>注文内容:</h3>
+<table>
+  <thead>
+    <tr>
+      <th>商品名</th>
+      <th>数量</th>
+      <th>価格</th>
+      <th>小計</th>
+      <th>配送状況</th>
+      <th>配送先</th>
+      <th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @order.order_items.each do |order_item| %>
+      <tr>
+        <td><%= link_to order_item.item.name, item_path(order_item.item) %></td>
+        <td><%= order_item.quantity %></td>
+        <td><%= number_to_currency(order_item.price, unit: "¥", precision: 0) %></td>
+        <td><%= number_to_currency(order_item.price * order_item.quantity, unit: "¥", precision: 0) %></td>
+        <td>
+            <% if order_item.delivery == 1 %>
+                <%= "配送準備中" %>
+            <% elsif order_item.delivery == 2 %>
+                <%= "配送完了" %>
+            <% elsif order_item.delivery == 3 %>
+                <%= "キャンセル" %>
+            <% elsif order_item.delivery == 4 %>
+                <%= "返品中" %>
+            <% elsif order_item.delivery == 5 %>
+                <%= "返品完了" %>    
+            <% else %>
+                <%= "状態不明" %>
+            <% end %>
+        </td>
+        <td>
+            <%= order_item.order.new_address.present? ? order_item.order.new_address : order_item.order.address %>
+        </td>
+        <td>
+            <% if order_item.delivery == 1 && @order.user == current_user %>
+                <%= button_to '商品をキャンセル', cancel_order_order_item_path(@order, order_item), method: :patch, class: 'btn btn-danger' %>
+            <% elsif order_item.delivery == 2 && @order.user == current_user %>
+                <%= button_to '商品を返品', return_order_order_item_path(@order, order_item), method: :patch, class: 'btn btn-warning' %>
+            <% else %>
+                <%= "--" %>
+            <% end %>
+        </td>
+      
+      </tr>
+    <% end %>
+  </tbody>
+</table>
 
-<p>注文ID: <%= @order.id %></p>
-<p>注文金額: <%= @order.total_price %>円</p>
+<h3>合計金額: <%= number_to_currency(@order.total_price, unit: "¥", precision: 0) %></h3>
 
-<h2>注文内容</h2>
-<ul>
-  <% @order.order_items.each do |order_item| %>
-    <li>
-      <%= order_item.item.name %> - <%= order_item.quantity %> 個
-      小計: <%= order_item.total_price %>円
-    </li>
-  <% end %>
-</ul>
+<%= link_to '注文履歴を確認', orders_path, class: 'btn btn-secondary' %>
+<%= link_to 'ホームに戻る', root_path, class: 'btn btn-secondary' %>

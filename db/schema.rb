@@ -90,6 +90,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_01_01_145028) do
     t.integer "user_id", null: false
     t.integer "quantity", default: 0, null: false
     t.integer "total_price", default: 0, null: false
+    t.string "address"
+    t.string "new_address"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_orders_on_user_id"
