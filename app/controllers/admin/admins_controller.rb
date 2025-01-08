@@ -25,12 +25,12 @@ class Admin::AdminsController < Admin::Base
         end
     
         def update
-        @admin = Admin.find(params[:id])
-        if @admin.update(params[:admin])
-            redirect_to admin_admins_path, notice: "管理者情報を更新しました。"
-        else
-            render :edit
-        end
+            @admin = Admin.find(params[:id])
+            if @admin.update(params[:admin])
+                redirect_to admin_admins_path, notice: "管理者情報を更新しました。"
+            else
+                render :edit
+            end
         end
     
         def destroy

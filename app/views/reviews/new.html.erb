@@ -1,0 +1,14 @@
+<h2>レビューを投稿する</h2>
+
+<%= form_with(model: [@item, @review], local: true) do |f| %>
+<%= render "shared/errors", obj: @review %>
+  <div>
+    <%= f.label :rating, '評価（星）' %>
+    <%= f.number_field :rating, in: 1..5, step: 1, required: false %>
+  </div>
+  <div>
+    <%= f.label :content, 'コメント' %>
+    <%= f.text_area :content, rows: 4, required: false %>
+  </div>
+  <%= f.submit 'レビューを投稿', class: 'btn btn-primary' %>
+<% end %>

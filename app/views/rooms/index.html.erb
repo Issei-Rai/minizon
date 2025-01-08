@@ -1,0 +1,17 @@
+<h1>問い合わせ管理</h1>
+
+<%= link_to '新規問い合わせ', new_room_path, class: 'btn btn-primary' %>
+
+<h2>過去の問い合わせ</h2>
+<% @user_rooms.each do |room| %>
+  <div>
+    <p>問い合わせ先: 
+      <% if room.entries.first.user == current_user %>
+        管理者
+      <% else %>
+        <%= room.entries.first.user.business_name %>
+      <% end %>
+    </p>
+    <%= link_to '詳細', room_path(room) %>  <!-- 詳細ページへのリンク -->
+  </div>
+<% end %>

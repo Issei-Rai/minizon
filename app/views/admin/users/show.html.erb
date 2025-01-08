@@ -8,4 +8,69 @@
 <p><strong>住所:</strong> <%= @user.address %></p>
 <p><strong>会員状態:</strong> <%= @user.status == 1 ? '購入者' : '出品者' %></p>
 
-<%= link_to '戻る', admin_users_path %>
+<h2>行ったレビュー</h2>
+<% if @user.reviews.any? %>
+  <ul>
+    <% @user.reviews.each do |review| %>
+      <li>
+        <p><strong>商品名:</strong> <%= link_to review.item.name, item_path(review.item) %></p>
+        <p><strong>評価:</strong> <%= review.rating || 'なし' %></p>
+        <p><strong>コメント:</strong> <%= review.content.presence || 'なし' %></p>
+        <%= link_to '削除する', admin_review_path(review, redirect_to: admin_user_path(@user)), method: :delete, class: 'btn btn-danger', data: { confirm: '本当に削除しますか？' } %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>まだレビューはありません。</p>
+<% end %>
+
+<% if @user.status == 1 %> <!-- 購入者の場合のみ注文履歴を表示 -->
+  <h2>注文履歴</h2>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>注文番号</th>
+        <th>注文日</th>
+        <th>合計金額</th>
+        <th>注文内容</th>
+        <th>配送状況</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @user.orders.each do |order| %>
+        <tr>
+          <td><%= order.id %></td>
+          <td><%= order.created_at.strftime("%Y-%m-%d") %></td>
+          <td><%= number_to_currency(order.total_price, unit: "¥", precision: 0) %></td>
+          <td>
+            <% order.order_items.each do |order_item| %>
+              <%= link_to order_item.item.name, item_path(order_item.item) %>（<%= order_item.quantity %>個）<br>
+            <% end %>
+          </td>
+          <td>
+            <% order.order_items.each do |order_item| %>
+              <% case order_item.delivery %>
+              <% when 1 %>
+                配送準備中
+              <% when 2 %>
+                配送完了
+              <% when 3 %>
+                キャンセル
+              <% when 4 %>
+                返品中
+              <% when 5 %>
+                返品完了
+              <% else %>
+                状態不明
+              <% end %>
+              <br>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
+
+<br>
+<%= link_to '戻る', request.referer || admin_users_path, class: 'btn btn-secondary' %>

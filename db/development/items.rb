@@ -24,4 +24,13 @@ end
 
 items2.each do |item|
     seller2.items.create!(item)
-  end
+end
+
+filename = "Fridge.jpeg"
+path = Rails.root.join(__dir__,filename)
+m = Item.find_by!(name: '冷蔵庫')
+File.open(path) do |f|
+  image = m.images.build(alt_text: "冷蔵庫")
+  image.data.attach(io: f, filename: filename, content_type: "image/jpeg")
+  image.save!(validate: false)
+end

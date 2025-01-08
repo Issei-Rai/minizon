@@ -12,7 +12,6 @@ class AccountsController < ApplicationController
           cookies[:user_id] = @user.id # 新規登録後に自動ログイン
           redirect_to account_path, notice: 'アカウントが作成されました。'
         else
-          flash.now[:alert] = 'アカウント作成に失敗しました。'
           render :new
         end
     end
@@ -30,7 +29,6 @@ class AccountsController < ApplicationController
       if @user.update(params[:account])
         redirect_to account_path, notice: 'アカウント情報を更新しました。'
       else
-        flash.now[:alert] = '更新に失敗しました。'
         render :edit
       end
     end

@@ -1,4 +1,8 @@
 <%= render "shared/errors", obj: @user %>
+  <div>
+    <%= form.label :new_profile_picture, "プロフィール画像" %>
+    <%= form.file_field :new_profile_picture %>
+  </div>
 
   <div>
     <%= form.label :family_name, "性" %>

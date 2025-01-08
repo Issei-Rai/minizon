@@ -1,5 +1,4 @@
-<h1>ログイン</h1>
-
+<h2>ログイン</h2>
 <%= form_with(url: login_path, method: :post) do |form| %>
   <div>
     <%= form.label :email, "メールアドレス" %>
@@ -14,4 +13,4 @@
   </div>
 <% end %>
 
-<%= link_to '新規登録', new_account_path %>
+<div class="toolbar"><%= link_to '新規登録', new_account_path %>

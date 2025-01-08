@@ -1,0 +1,16 @@
+<h1>レビュー編集</h1>
+
+<%= form_with model: [@item, @review], local: true do |f| %>
+<%= render "shared/errors", obj: @review %>
+  <div>
+    <%= f.label :rating, '評価 (1-5)' %>
+    <%= f.number_field :rating, in: 1..5, required: true %>
+  </div>
+  <div>
+    <%= f.label :content, 'コメント' %>
+    <%= f.text_area :content, rows: 5 %>
+  </div>
+  <%= f.submit '更新', class: 'btn btn-primary' %>
+<% end %>
+
+<%= link_to '戻る', request.referer || item_path(@item), class: 'btn btn-secondary' %>

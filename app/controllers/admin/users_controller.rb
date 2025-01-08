@@ -14,6 +14,11 @@ class Admin::UsersController < Admin::Base
 
     def show 
         @user = User.find(params[:id])
+        if @user.status == 1  # 購入者の場合
+            @orders = @user.orders
+        else
+            @orders = []  # 購入者でない場合、注文履歴は表示しない
+        end
     end
 
     def destroy

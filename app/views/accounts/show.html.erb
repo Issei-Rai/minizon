@@ -16,7 +16,7 @@
     <tr>
         <th>住所</th>
         <td><%= @user.address %></td>
-        </tr>
+    </tr>
     <tr>
         <th>電話番号</th>
         <td><%= @user.phonenumber %></td>
@@ -25,6 +25,8 @@
 
 <%= link_to 'アカウント情報編集', edit_account_path %> |
 <%= link_to 'パスワード変更', edit_password_path %>
+
+<li><%= link_to "問い合わせ管理", rooms_path %></li>
 
 <h2>お気に入りの出品者</h2>
 <% if current_user.favorites.any? %>
@@ -37,4 +39,36 @@
   </ul>
 <% else %>
   <p>お気に入りの出品者はまだいません。</p>
+<% end %>
+
+<h2>お気に入りの商品</h2>
+<% if current_user.favorite_items.any? %>
+  <ul>
+    <% current_user.favorite_items.each do |favorite_item| %>
+      <li>
+        <p><strong>商品名:</strong> <%= link_to favorite_item.item.name, item_path(favorite_item.item) %></p>
+        <p><strong>価格:</strong> <%= number_to_currency(favorite_item.item.price, unit: "¥", precision: 0) %></p>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>お気に入りの商品はまだありません。</p>
+<% end %>
+
+<h2>行ったレビュー</h2>
+<% if current_user.reviews.any? %>
+  <ul>
+    <% current_user.reviews.each do |review| %>
+      <li>
+        <p><strong>商品名:</strong> <%= link_to review.item.name, item_path(review.item) %></p>
+        <p><strong>評価:</strong> <%= review.rating || 'なし' %></p>
+        <p><strong>コメント:</strong> <%= review.content.presence || 'なし' %></p>
+        <p>
+          <%= link_to '編集', edit_item_review_path(review.item, review), class: 'btn btn-secondary btn-sm' %>
+        </p>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>まだレビューはありません。</p>
 <% end %>

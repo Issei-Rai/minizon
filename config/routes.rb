@@ -33,7 +33,18 @@ Rails.application.routes.draw do
     patch :update, on: :member, as: 'update_cart'
     delete :destroy, on: :member, as: 'delete_cart'
   end
-
+  
+  resources :items do
+    resources :images, controller: "item_images"
+    resource :favorite_item, only: [:create, :destroy]
+    resources :reviews, only: [:new, :create, :edit, :update] do
+      member do
+        patch :report
+      end
+    end
+  end
+  
+  
   resources :items, only: [:index, :show]
   resources :seller_items, only: [:index, :new, :create, :edit, :update, :destroy]
 
@@ -44,7 +55,23 @@ Rails.application.routes.draw do
       resource :password, only: [:edit, :update], controller: 'passwords', path: 'password'
     end
     resources :categories
+    resources :reviews, only: [:index, :destroy]
+    resources :items do
+      member do
+        patch :toggle_status  # 出品停止/再開
+      end
+    end
+    resources :orders, only: [:index]
+    resources :order_items, only: [:update]
   end
+
+  resources :rooms, only: [:index, :new, :create, :show] do
+    resources :messages, only: [:create]
+    collection do
+      post :search_user
+    end
+  end
+  
 
   get 'search', to: 'search#index', as: 'search'
 

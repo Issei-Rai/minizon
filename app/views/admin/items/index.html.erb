@@ -1,0 +1,38 @@
+<h1>商品一覧</h1>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+        <th>ID</th>
+        <th>商品名</th>
+        <th>カテゴリー</th>
+        <th>価格</th>
+        <th>在庫</th>
+        <th>出品者</th>
+        <th>ステータス</th>
+        <th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @items.each do |item| %>
+      <tr>
+        <td><%= item.id %></td>
+        <td><%= item.name %></td>
+        <td><%= item.category.name %></td>
+        <td>¥<%= item.price %></td>
+        <td><%= item.stock %> 個</td>
+        <td><%= item.user.business_name %></td>
+        <td><%= item.status == 1 ? '出品中' : '出品停止中' %></td>
+        <td>
+          <!-- 出品停止ボタン/再出品ボタン -->
+          <% if item.status == 1 %>
+            <%= link_to '出品停止', toggle_status_admin_item_path(item), method: :patch, class: 'btn btn-warning', data: { confirm: '本当に出品停止にしますか？' } %>
+          <% else %>
+            <%= link_to '再出品', toggle_status_admin_item_path(item), method: :patch, class: 'btn btn-success', data: { confirm: '本当に再出品しますか？' } %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+

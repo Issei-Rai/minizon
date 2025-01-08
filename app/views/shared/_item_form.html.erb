@@ -1,4 +1,5 @@
 <%= render "shared/errors", obj: @item %>
+<table class ="attr">
 
 <div>
 <%= form.label :name, "商品名" %>
@@ -21,11 +22,6 @@
 </div>
 
 <div>
-<%= form.label :status, "出品状態" %>
-<%= form.select :status, [['出品中', 1], ['出品停止', 2]], { include_blank: false }, class: "form-control" %>
-</div>
-
-<div>
 <%= form.label :price, "商品価格（税込み）" %>
 <%= form.number_field :price, class: "form-control", min: 0 %>
 </div>
@@ -39,3 +35,4 @@
 <%= form.label :category_id, "カテゴリー" %>
 <%= form.collection_select :category_id, Category.all, :id, :name, prompt: "カテゴリーを選択", class: "form-control" %>
 </div>
+</table>

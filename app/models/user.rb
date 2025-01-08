@@ -5,11 +5,15 @@ class User < ApplicationRecord
 
     has_many :favorite_users
     has_many :favorites, through: :favorite_users, source: :favorite_user
-
+    has_many :favorite_items
+    has_many :favorite_items_items, through: :favorite_items, source: :item
     has_many :items, dependent: :destroy
     has_one :cart
     has_many :orders
-
+    has_many :reviews, dependent: :destroy
+    has_many :entries, dependent: :destroy
+    has_many :rooms, through: :entries
+    has_many :messages, dependent: :destroy
 
     validates :business_name,
         presence: true,

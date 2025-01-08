@@ -1,0 +1,43 @@
+<% @page_title = "商品の画像" %>
+<h1><%= @page_title %></h1>
+<h2><%= @item.name %></h2>
+
+<ul class="toolbar">
+  <%= link_to "画像の追加", new_item_image_path(@item) %>
+</ul>
+
+<% if @images.present? %>
+  <table class="list">
+    <thead>
+      <tr>
+        <th>番号</th>
+        <th>画像</th>
+        <th>代替テキスト</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @images.each_with_index do |image, index| %>
+        <tr>
+          <td><%= index + 1 %></td>
+          <td>
+            <%= image_tag image.data.variant(resize: "100x>"),
+              alt: image.alt_text %>
+          </td>
+          <td>
+            <%= image.alt_text %>
+          </td>
+          <td>
+            <div>
+              <%= link_to "編集", edit_item_image_path(@item, image) %> |
+              <%= link_to "削除", item_image_path(@item, image),
+                method: :delete, data: { confirm: "本当に削除しますか？" } %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>画像がありません。</p>
+<% end %>

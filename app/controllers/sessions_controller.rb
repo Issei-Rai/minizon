@@ -22,8 +22,8 @@ class SessionsController < ApplicationController
         update_expiration_time
         redirect_to admin_root_path, notice: '管理者としてログインしました！'
       else
-        flash.now[:alert] = 'メールアドレスまたはパスワードが間違っています。'
-        render :new
+        flash[:alert] = "メールアドレスまたはパスワードが間違っています"
+        redirect_to :root
       end
     end
   

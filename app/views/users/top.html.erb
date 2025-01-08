@@ -4,5 +4,19 @@
 
 <ul>
   <li><%= link_to "会員登録", new_account_path %></li>
-  
 </ul>
+
+<h2>人気商品</h2>
+<% if @top_items.present? %>
+  <ul>
+    <% @top_items.each do |item| %>
+      <li>
+        <%= link_to item.name, item_path(item) %>
+        （価格: <%= number_to_currency(item.price, unit: "¥", precision: 0) %>、
+        お気に入り数: <%= item.favorite_items.count %>）
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>現在人気商品はありません。</p>
+<% end %>

@@ -1,0 +1,17 @@
+<h1>新規問い合わせ（管理者へ）</h1>
+
+<%= form_with model: @room, url: rooms_path, method: :post, local: true do |f| %>
+  <div>
+    <%= f.fields_for :messages do |m| %>
+      <div>
+        <%= m.label :subject, '件名' %>
+        <%= m.text_field :subject, required: true %>
+      </div>
+      <div>
+        <%= m.label :message, 'メッセージ内容' %>
+        <%= m.text_area :message, required: true %>
+      </div>
+    <% end %>
+  </div>
+  <%= f.submit '管理者に問い合わせ', class: 'btn btn-primary' %>
+<% end %>

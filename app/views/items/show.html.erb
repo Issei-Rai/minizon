@@ -1,7 +1,23 @@
 <h1><%= @item.name %></h1>
-<p>画像</p>
+<% if current_user && !current_admin %> <!-- ログインしていて Admin ではない場合 -->
+  <% if current_user.favorite_items.exists?(item: @item) %>
+    ★ <!-- お気に入りに登録されている場合 -->
+    <%= link_to 'お気に入り解除', item_favorite_item_path(@item), method: :delete, class: 'btn btn-danger' %>
+  <% else %>
+    ☆ <!-- お気に入り登録されていない場合 -->
+    <%= link_to 'お気に入り登録', item_favorite_item_path(@item), method: :post, class: 'btn btn-primary' %>
+  <% end %>
+<% else %>
+  <%= link_to 'ログインしてお気に入り登録', login_path, class: 'btn btn-secondary' %>
+<% end %>
+
+<div>
+<%= the_first_image(@item) %>
+<%= other_images(@item) %>
+</div>
+
 <p>商品説明: <%= @item.description.present? ? @item.description : '--' %></p>
-<p>価格: <%= @item.price %>円</p>
+<p>価格: <%= number_to_currency(@item.price, unit: "¥", precision: 0) %></p>
 <p>在庫数: <%= @item.stock %></p>
 <p>カテゴリー: <%= @item.category.name %></p>
 <p>型番: <%= @item.code.present? ? @item.code : '--' %></p>
@@ -21,4 +37,34 @@
   <p>カートに商品を追加するには、購入者として<%= link_to 'ログイン', login_path %> または <%= link_to '会員登録', new_account_path %> が必要です。</p>
 <% end %>
 
-<%= link_to '戻る', request.referer, class: 'btn btn-secondary' %>
+<h2>レビュー一覧</h2>
+<% if @item.reviews.exists? %>
+  <% @item.reviews.each do |review| %>
+    <div>
+      <p><strong>投稿者:</strong> <%= review.user.business_name %></p>
+      <p><strong>評価:</strong> <%= review.rating || 'なし' %></p>
+      <p><strong>コメント:</strong> <%= review.content.presence || 'なし' %></p>
+
+      <% if current_user && current_user.status == 1 %> <!-- 購入者のみ操作可能 -->
+        <% if review.user == current_user %>
+          <%= link_to '編集', edit_item_review_path(@item, review), class: 'btn btn-secondary' %>
+        <% else %>
+          <%= button_to '通報する', report_item_review_path(@item, review), method: :patch, class: 'btn btn-danger', data: { confirm: 'このレビューを通報しますか？' } %>
+        <% end %>
+      <% else %>
+        <!-- 通報ボタンはすべてのユーザーに表示される -->
+        <%= button_to '通報する', report_item_review_path(@item, review), method: :patch, class: 'btn btn-danger', data: { confirm: 'このレビューを通報しますか？' } %>
+      <% end %>
+    </div>
+  <% end %>
+<% else %>
+  <p>まだレビューはありません。</p>
+<% end %>
+
+<% if current_user && current_user.status == 1 %> <!-- 購入者のみレビュー可能 -->
+  <%= link_to 'レビューを投稿する', new_item_review_path(@item), class: 'btn btn-primary' %>
+<% else %>
+  <p>レビューを投稿するには、購入者として<%= link_to 'ログイン', login_path %> または <%= link_to '会員登録', new_account_path %> が必要です。</p>
+<% end %>
+
+<%= link_to '戻る', request.referer || items_path, class: 'btn btn-secondary' %>
