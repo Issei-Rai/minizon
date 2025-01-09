@@ -1,70 +1,115 @@
 <h1><%= @item.name %></h1>
-<% if current_user && !current_admin %> <!-- ログインしていて Admin ではない場合 -->
-  <% if current_user.favorite_items.exists?(item: @item) %>
-    ★ <!-- お気に入りに登録されている場合 -->
-    <%= link_to 'お気に入り解除', item_favorite_item_path(@item), method: :delete, class: 'btn btn-danger' %>
+<div class ="favorite">
+  <% if current_user && !current_admin %> 
+    <% if current_user.favorite_items.exists?(item: @item) %>
+      ★ <%= link_to 'お気に入り解除', item_favorite_item_path(@item), method: :delete %>
+    <% else %>
+      ☆ <%= link_to 'お気に入り登録', item_favorite_item_path(@item), method: :post %>
+    <% end %>
   <% else %>
-    ☆ <!-- お気に入り登録されていない場合 -->
-    <%= link_to 'お気に入り登録', item_favorite_item_path(@item), method: :post, class: 'btn btn-primary' %>
+    <% unless current_admin %>
+      <%= link_to 'ログインしてお気に入り登録', login_path %>
+    <% end %>
   <% end %>
-<% else %>
-  <%= link_to 'ログインしてお気に入り登録', login_path, class: 'btn btn-secondary' %>
-<% end %>
-
-<div>
-<%= the_first_image(@item) %>
-<%= other_images(@item) %>
 </div>
 
-<p>商品説明: <%= @item.description.present? ? @item.description : '--' %></p>
-<p>価格: <%= number_to_currency(@item.price, unit: "¥", precision: 0) %></p>
-<p>在庫数: <%= @item.stock %></p>
-<p>カテゴリー: <%= @item.category.name %></p>
-<p>型番: <%= @item.code.present? ? @item.code : '--' %></p>
-<p>新品状態: <%= @item.new ? '新品' : '中古' %></p>
-<p>出品者: <%= link_to @user.business_name, user_path(@user) %></p>
+<div class="image">
+  <%= the_first_image(@item) %>
+  <%= other_images(@item) %>
+</div>
+<table class="attr">
+    <tr>
+        <th>商品説明</th>
+        <td><%= @item.description.present? ? @item.description : '--' %></td>
+    </tr>
+    <tr>
+        <th>価格</th>
+        <td><%= number_to_currency(@item.price, unit: "", precision: 0) %>円</td>
+    </tr>
+    <tr>
+        <th>在庫数</th>
+        <td><%= @item.stock %></td>
+    </tr>
+    <tr>
+        <th>ジャンル</th>
+        <td><%= @item.category.name %></td>
+    </tr>
+    <tr>
+        <th>型番</th>
+        <td><%= @item.code.present? ? @item.code : '--' %></td>
+    </tr>
+    <tr>
+        <th>商品状態</th>
+        <td><%= @item.new ? '新品' : '中古' %></td>
+    </tr>
+    <tr>
+        <th>出品者</th>
+        <td><%= link_to @user.business_name, user_path(@user) %></td>
+    </tr>
+</table>
 
 <% if current_user && current_user.status == 1 %>
-  <%= form_with url: add_cart_path, method: :post, local: true do |f| %>
-    <%= f.hidden_field :item_id, value: @item.id %>
-    <div>
-      <%= f.label :quantity, '数量' %>
-      <%= f.number_field :quantity, value: 1, min: 1, max: @item.stock, class: 'form-control', required: true %>
-    </div>
-    <%= f.submit 'カートに追加', class: 'btn btn-primary' %>
+  <% if @item.stock > 0 %>
+    <%= form_with url: add_cart_path, method: :post, local: true do |f| %>
+      <%= f.hidden_field :item_id, value: @item.id %>
+      <div>
+        <%= f.label :quantity, '数量' %>
+        <%= f.number_field :quantity, value: 1, min: 1, max: @item.stock, class: 'form-control', required: true %>
+      </div>
+      <%= f.submit 'カートに追加', class: 'btn btn-primary' %>
+    <% end %>
+  <% else %>
+    <p>在庫が0です。</p>
   <% end %>
 <% else %>
   <p>カートに商品を追加するには、購入者として<%= link_to 'ログイン', login_path %> または <%= link_to '会員登録', new_account_path %> が必要です。</p>
 <% end %>
 
+
 <h2>レビュー一覧</h2>
+
+<div class="review">
+  <% if current_user && current_user.status == 1 %> 
+    <%= link_to 'レビューを投稿する', new_item_review_path(@item) %>
+  <% else %>
+    <p>レビューを投稿するには、購入者として<%= link_to 'ログイン', login_path %> または <%= link_to '会員登録', new_account_path %> が必要です。</p>
+  <% end %>
+</div>
+
 <% if @item.reviews.exists? %>
   <% @item.reviews.each do |review| %>
-    <div>
-      <p><strong>投稿者:</strong> <%= review.user.business_name %></p>
-      <p><strong>評価:</strong> <%= review.rating || 'なし' %></p>
-      <p><strong>コメント:</strong> <%= review.content.presence || 'なし' %></p>
-
-      <% if current_user && current_user.status == 1 %> <!-- 購入者のみ操作可能 -->
-        <% if review.user == current_user %>
-          <%= link_to '編集', edit_item_review_path(@item, review), class: 'btn btn-secondary' %>
-        <% else %>
-          <%= button_to '通報する', report_item_review_path(@item, review), method: :patch, class: 'btn btn-danger', data: { confirm: 'このレビューを通報しますか？' } %>
-        <% end %>
-      <% else %>
-        <!-- 通報ボタンはすべてのユーザーに表示される -->
-        <%= button_to '通報する', report_item_review_path(@item, review), method: :patch, class: 'btn btn-danger', data: { confirm: 'このレビューを通報しますか？' } %>
-      <% end %>
-    </div>
+    <table class="attr">
+      <tr>
+        <th>投稿者</th>
+        <td><%= review.user.business_name %></td>
+      </tr>
+      <tr>
+        <th>評価</th>
+        <td><%= review.rating || 'なし' %></td>
+      </tr>
+      <tr>
+        <th>コメント</th>
+        <td><%= review.content.presence || 'なし' %></td>
+      </tr>
+      <tr>
+        <th>操作</th>
+        <td>
+          <% if current_user && current_user.status == 1 %>
+            <% if review.user == current_user %>
+              <%= link_to '編集', edit_item_review_path(@item, review) %> |
+              <%= link_to '削除', item_review_path(@item, review), method: :delete, data: { confirm: '本当に削除しますか？' } %>
+            <% else %>
+              <%= button_to '通報する', report_item_review_path(@item, review), method: :patch, data: { confirm: 'このレビューを通報しますか？' } %>
+            <% end %>
+          <% else %>
+              <%= button_to '通報する', report_item_review_path(@item, review), method: :patch, data: { confirm: 'このレビューを通報しますか？' } %>
+          <% end %>
+        </td>
+      </tr>
+    </table>
   <% end %>
 <% else %>
   <p>まだレビューはありません。</p>
 <% end %>
 
-<% if current_user && current_user.status == 1 %> <!-- 購入者のみレビュー可能 -->
-  <%= link_to 'レビューを投稿する', new_item_review_path(@item), class: 'btn btn-primary' %>
-<% else %>
-  <p>レビューを投稿するには、購入者として<%= link_to 'ログイン', login_path %> または <%= link_to '会員登録', new_account_path %> が必要です。</p>
-<% end %>
-
-<%= link_to '戻る', request.referer || items_path, class: 'btn btn-secondary' %>
+<div class="toolbar"><%= link_to '戻る', request.referer || root_path %></div>

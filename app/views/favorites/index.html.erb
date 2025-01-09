@@ -1,0 +1,59 @@
+<% @page_title = "お気に入り履歴" %>
+
+<h1><%= @page_title %></h1>
+<h2>お気に入りの出品者</h2>
+<% if current_user.favorites.any? %>
+  <table>
+    <% current_user.favorites.each do |favorite_user| %>
+      <tr>
+        <th><%= link_to favorite_user.business_name, user_path(favorite_user) %></th>
+        <td><%= link_to 'お気に入り解除', user_favorite_path(favorite_user), method: :delete %></td>
+      </tr>
+      
+    <% end %>
+  </table>
+<% else %>
+  <p>お気に入りの出品者はまだいません。</p>
+<% end %>
+
+<h2>お気に入りの商品</h2>
+<% if current_user.favorite_items.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>商品名</th>
+        <th>お気に入り数</th>
+        <th>購入</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% current_user.favorite_items.each do |favorite_item| %>
+        <tr>
+          <td><%= link_to favorite_item.item.name, item_path(favorite_item.item) %></td>
+          <td><%= favorite_item.item.favorite_items.count %></td>
+          <td>
+            <% if favorite_item.item.stock > 0 %>
+            <% if current_user && current_user.status == 1 %>
+                <%= form_with url: add_cart_path, method: :post, local: true do |f| %>
+                <%= f.hidden_field :item_id, value: favorite_item.item.id %>
+                <%= f.number_field :quantity, value: 1, min: 1, max: favorite_item.item.stock, required: true %>
+                <%= f.submit 'カートに追加' %>
+                <% end %>
+            <% end %>
+            <% else %>
+                在庫不足
+            <% end %>
+          </td>
+          <td><%= link_to 'お気に入り解除', item_favorite_item_path(favorite_item.item), method: :delete, data: { confirm: '本当にお気に入りを解除しますか？' } %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>お気に入りの商品はまだありません。</p>
+<% end %>
+
+
+
+<div class="toolbar"><%= link_to "マイアカウントに戻る", account_path %></div>

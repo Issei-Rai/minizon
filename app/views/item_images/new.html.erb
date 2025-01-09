@@ -5,5 +5,7 @@
 <% url = item_images_path(@item, @image) %>
 <%= form_for @image, as: "image", url: url do |form| %>
   <%= render "form", form: form %>
-  <div><%= form.submit %></div>
+  <div><%= form.submit "追加" %></div>
 <% end %>
+
+<div class="toolbar"><%= link_to "商品の画像に戻る", item_images_path(@item) %></div>

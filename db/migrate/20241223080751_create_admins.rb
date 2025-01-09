@@ -6,7 +6,7 @@ class CreateAdmins < ActiveRecord::Migration[7.0]
       t.string :given_name, null: false #名
       t.string :email,  null: false #メール
       t.string :password_digest #パスワード
-      t.string :address, null:false
+      t.string :address, null:false #住所
       t.string :phonenumber, null: false #電話番号
       t.timestamps
     end

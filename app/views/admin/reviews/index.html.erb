@@ -1,11 +1,16 @@
-<h1>通報されたレビュー一覧</h1>
+<% @page_title = "通報されたレビュー一覧" %>
 
-<% @reported_reviews.each do |review| %>
-  <div>
-    <p>商品: <%= link_to review.item.name, item_path(review.item) %></p>
-    <p>評価: <%= review.rating || 'なし' %></p>
-    <p>コメント: <%= review.content.presence || 'なし' %></p>
-    <p>投稿者: <%= review.user.business_name %></p>
-    <%= link_to '削除する', admin_review_path(review), method: :delete, class: 'btn btn-danger', data: { confirm: '本当に削除しますか？' } %>
-  </div>
-<% end %>
+<h1><%= @page_title %></h1>
+<% if @reported_reviews.any? %>
+  <% @reported_reviews.each do |review| %>
+    <div>
+      <p>商品: <%= link_to review.item.name, item_path(review.item) %></p>
+      <p>評価: <%= review.rating || 'なし' %></p>
+      <p>コメント: <%= review.content.presence || 'なし' %></p>
+      <p>投稿者: <%= review.user.business_name %></p>
+      <%= link_to '削除する', admin_review_path(review), method: :delete, data: { confirm: '本当に削除しますか？' } %>
+    </div>
+  <% end %>
+<% else %>
+<p>通報されたレビューはありません。</p>
+<% end%>

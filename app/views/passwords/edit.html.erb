@@ -3,29 +3,21 @@
 
 <%= form_for @user, as: "account", url: :password do |f| %>
   <%= render "shared/errors", obj: @user %>
-  <!-- 現在のパスワード -->
-  <div class="field">
-    <%= f.label :current_password, "現在のパスワード" %>
-    <%= f.password_field :current_password, autocomplete: "current-password" %>
-  </div>
-
-  <!-- 新しいパスワード -->
-  <div class="field">
-    <%= f.label :password, "新しいパスワード" %>
-    <%= f.password_field :password, autocomplete: "new-password" %>
-  </div>
-
-  <!-- 新しいパスワード確認 -->
-  <div class="field">
-    <%= f.label :password_confirmation, "新しいパスワード確認" %>
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "変更する" %>
-  </div>
+  <table class="attr">
+    <tr>
+      <th><%= f.label :current_password, "現在のパスワード" %></th>
+      <td><%= f.password_field :current_password, autocomplete: "current-password" %></td>
+    </tr>
+    <tr>
+      <th><%= f.label :password, "新しいパスワード" %></th>
+      <td><%= f.password_field :password, autocomplete: "new-password" %></td>
+    <tr>
+    <tr>
+      <th><%= f.label :password_confirmation, "新しいパスワード確認" %></th>
+      <td><%= f.password_field :password_confirmation, autocomplete: "new-password" %></td>
+    </tr>
+  </table>
+  <div><%= f.submit "変更" %></div>
 <% end %>
-
-
-<div class="toolbar"><%= link_to "アカウントの詳細に戻る", account_path %></div>
+<div class="toolbar"><%= link_to "マイアカウントに戻る", account_path %></div>
 

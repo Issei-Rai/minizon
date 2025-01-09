@@ -20,12 +20,12 @@
           <p class="<%= key %>"><%= message %></p>
         <% end %>
 
-
-
         <%= yield %>
       </main>
       <aside id="sidebar">
-        <%= render "shared/sidebar" %>
+        <% unless current_page?(login_path) %>
+          <%= render "shared/sidebar" %>
+        <% end %>
       </aside>
       <footer>
         <%= render "shared/footer" %>

@@ -4,40 +4,42 @@
 
 <%= form_with model: @admin, url: admin_admins_path, method: :post, local: true do |form| %>
     <%= render "shared/errors", obj: @admin %>
-    <div>
-        <%= form.label :family_name, "性" %>
-        <%= form.text_field :family_name %>
-    </div>
+    <table class="attr">
+        <tr>
+            <th><%= form.label :family_name, "性" %></th>
+            <td><%= form.text_field :family_name %></td>
+        </tr>
 
-    <div>
-        <%= form.label :given_name, "名" %>
-        <%= form.text_field :given_name %>
-    </div>
+        <tr>
+            <th><%= form.label :given_name, "名" %></th>
+            <td><%= form.text_field :given_name %></td>
+        </tr>
+    
+        <tr>
+            <th><%= form.label :email, "メールアドレス" %></th>
+            <td><%= form.email_field :email %></td>
+        </tr>
+        
+        <tr>
+            <th><%= form.label :address, "住所" %></th>
+            <td><%= form.text_field :address %></td>
+        </tr>
 
-    <div>
-        <%= form.label :email, "メールアドレス" %>
-        <%= form.email_field :email %>
-    </div>
+        <tr>
+            <th><%= form.label :phonenumber, "電話番号" %></th>
+            <td><%= form.text_field :phonenumber %></td>
+        </tr>
 
-    <div>
-        <%= form.label :phonenumber, "電話番号" %>
-        <%= form.text_field :phonenumber %>
-    </div>
+        <tr>
+            <th><%= form.label :password, "パスワード" %></th>
+            <td><%= form.password_field :password %></td>
+        </tr>
 
-    <div>
-        <%= form.label :address, "住所" %>
-        <%= form.text_field :address %>
-    </div>
-
-    <div>
-        <%= form.label :password, "パスワード" %>
-        <%= form.password_field :password %>
-    </div>
-
-    <div>
-        <%= form.label :password_confirmation, "パスワード確認" %>
-        <%= form.password_field :password_confirmation %>
-    </div>
+        <tr>
+            <th><%= form.label :password_confirmation, "パスワード確認" %></th>
+            <td><%= form.password_field :password_confirmation %></td>
+        </tr>
+    </table>
 
     <div>
         <%= form.submit "登録" %>

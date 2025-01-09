@@ -1,6 +1,8 @@
-<h1>アカウント詳細</h1>
+<% @page_title = "マイアカウント" %>
 
-<table>
+<h1><%= @page_title %></h1>
+
+<table class="attr">
     <tr>
         <th>本名</th>
         <td><%= @user.full_name %></td>
@@ -22,53 +24,17 @@
         <td><%= @user.phonenumber %></td>
     </tr>
 </table>
-
-<%= link_to 'アカウント情報編集', edit_account_path %> |
-<%= link_to 'パスワード変更', edit_password_path %>
-
-<li><%= link_to "問い合わせ管理", rooms_path %></li>
-
-<h2>お気に入りの出品者</h2>
-<% if current_user.favorites.any? %>
-  <ul>
-    <% current_user.favorites.each do |favorite_user| %>
-      <li>
-        <%= link_to favorite_user.business_name, user_path(favorite_user) %> <!-- 出品者の詳細ページへのリンク -->
-      </li>
+<ul class="toolbar">
+    <%= menu_link_to "アカウント情報の編集", edit_account_path %>
+    <%= menu_link_to "パスワードの変更", edit_password_path %>
+</ul>
+<ul class="toolbar">
+    <%= menu_link_to "問い合わせ管理（まだ）", rooms_path %>
+    <% if current_user.status == 1 %>
+        <%= menu_link_to "行ったレビュー一覧", reviews_path %>
     <% end %>
-  </ul>
-<% else %>
-  <p>お気に入りの出品者はまだいません。</p>
-<% end %>
+    <%= menu_link_to "お気に入り履歴", favorites_path %>
+</ul>
 
-<h2>お気に入りの商品</h2>
-<% if current_user.favorite_items.any? %>
-  <ul>
-    <% current_user.favorite_items.each do |favorite_item| %>
-      <li>
-        <p><strong>商品名:</strong> <%= link_to favorite_item.item.name, item_path(favorite_item.item) %></p>
-        <p><strong>価格:</strong> <%= number_to_currency(favorite_item.item.price, unit: "¥", precision: 0) %></p>
-      </li>
-    <% end %>
-  </ul>
-<% else %>
-  <p>お気に入りの商品はまだありません。</p>
-<% end %>
 
-<h2>行ったレビュー</h2>
-<% if current_user.reviews.any? %>
-  <ul>
-    <% current_user.reviews.each do |review| %>
-      <li>
-        <p><strong>商品名:</strong> <%= link_to review.item.name, item_path(review.item) %></p>
-        <p><strong>評価:</strong> <%= review.rating || 'なし' %></p>
-        <p><strong>コメント:</strong> <%= review.content.presence || 'なし' %></p>
-        <p>
-          <%= link_to '編集', edit_item_review_path(review.item, review), class: 'btn btn-secondary btn-sm' %>
-        </p>
-      </li>
-    <% end %>
-  </ul>
-<% else %>
-  <p>まだレビューはありません。</p>
-<% end %>
+

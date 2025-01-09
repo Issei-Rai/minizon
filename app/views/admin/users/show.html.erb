@@ -1,12 +1,35 @@
 <h1><%= @user.business_name %> の詳細</h1>
 
-<p><strong>フルネーム:</strong> <%= @user.full_name %></p>
-<p><strong>姓:</strong> <%= @user.family_name %></p>
-<p><strong>名:</strong> <%= @user.given_name %></p>
-<p><strong>メールアドレス:</strong> <%= @user.email %></p>
-<p><strong>電話番号:</strong> <%= @user.phonenumber %></p>
-<p><strong>住所:</strong> <%= @user.address %></p>
-<p><strong>会員状態:</strong> <%= @user.status == 1 ? '購入者' : '出品者' %></p>
+<table class="table">
+  <tr>
+    <th>フルネーム</th>
+    <td><%= @user.full_name %></td>
+  </tr>
+  <tr>
+    <th>姓</th>
+    <td><%= @user.family_name %></td>
+  </tr>
+  <tr>
+    <th>名</th>
+    <td><%= @user.given_name %></td>
+  </tr>
+  <tr>
+    <th>メールアドレス</th>
+    <td><%= @user.email %></td>
+  </tr>
+  <tr>
+    <th>電話番号</th>
+    <td><%= @user.phonenumber %></td>
+  </tr>
+  <tr>
+    <th>住所</th>
+    <td><%= @user.address %></td>
+  </tr>
+  <tr>
+    <th>会員状態</th>
+    <td><%= @user.status == 1 ? '購入者' : '出品者' %></td>
+  </tr>
+</table>
 
 <h2>行ったレビュー</h2>
 <% if @user.reviews.any? %>
@@ -16,7 +39,7 @@
         <p><strong>商品名:</strong> <%= link_to review.item.name, item_path(review.item) %></p>
         <p><strong>評価:</strong> <%= review.rating || 'なし' %></p>
         <p><strong>コメント:</strong> <%= review.content.presence || 'なし' %></p>
-        <%= link_to '削除する', admin_review_path(review, redirect_to: admin_user_path(@user)), method: :delete, class: 'btn btn-danger', data: { confirm: '本当に削除しますか？' } %>
+        <%= link_to '削除する', admin_review_path(review, redirect_to: admin_user_path(@user)), method: :delete, data: { confirm: '本当に削除しますか？' } %>
       </li>
     <% end %>
   </ul>
@@ -34,6 +57,7 @@
         <th>合計金額</th>
         <th>注文内容</th>
         <th>配送状況</th>
+        <th>配送状況変更</th>
       </tr>
     </thead>
     <tbody>
@@ -41,7 +65,7 @@
         <tr>
           <td><%= order.id %></td>
           <td><%= order.created_at.strftime("%Y-%m-%d") %></td>
-          <td><%= number_to_currency(order.total_price, unit: "¥", precision: 0) %></td>
+          <td><%= number_to_currency(order.total_price, unit: "", precision: 0) %>円</td>
           <td>
             <% order.order_items.each do |order_item| %>
               <%= link_to order_item.item.name, item_path(order_item.item) %>（<%= order_item.quantity %>個）<br>
@@ -49,21 +73,32 @@
           </td>
           <td>
             <% order.order_items.each do |order_item| %>
-              <% case order_item.delivery %>
-              <% when 1 %>
-                配送準備中
-              <% when 2 %>
-                配送完了
-              <% when 3 %>
-                キャンセル
-              <% when 4 %>
-                返品中
-              <% when 5 %>
-                返品完了
+              <% if order_item.delivery == 1 %>
+                  <%= "未配送" %><br>
+              <% elsif order_item.delivery == 2 %>
+                  <%= "配送中" %><br>
+              <% elsif order_item.delivery == 3 %>
+                  <%= "配送完了" %><br>
+              <% elsif order_item.delivery == 4 %>
+                  <%= "キャンセル" %><br>
+              <% elsif order_item.delivery == 5 %>
+                  <%= "返品中" %><br>
+              <% elsif order_item.delivery == 6 %>
+                  <%= "返品完了" %><br>  
               <% else %>
-                状態不明
+                  <%= "状態不明" %>
               <% end %>
-              <br>
+            <% end %>
+          </td>
+          <td>
+            <% order.order_items.each do |order_item| %>
+              <%= form_with(model: order_item, url: admin_order_item_path(order_item, redirect_to: admin_user_path(@user)), method: :patch, local: true) do |form| %>
+                <%= form.select :delivery, options_for_select(
+                  [['未配送', 1], ['配送中', 2], ['配送完了', 3], ['キャンセル', 4], ['返品中', 5], ['返品完了', 6]], 
+                  order_item.delivery
+                ), {}, class: "form-control" %>
+                <%= form.submit "更新", class: "btn btn-primary btn-sm mt-1" %>
+              <% end %>
             <% end %>
           </td>
         </tr>
@@ -72,5 +107,6 @@
   </table>
 <% end %>
 
+
 <br>
-<%= link_to '戻る', request.referer || admin_users_path, class: 'btn btn-secondary' %>
+<%= link_to '戻る', request.referer || admin_users_path %>

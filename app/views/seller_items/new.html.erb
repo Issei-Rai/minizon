@@ -1,8 +1,10 @@
-<h1>商品登録</h1>
+<% @page_title = "商品登録" %>
+
+<h1><%= @page_title %></h1>
 
 <%= form_for @item, url: seller_items_path do |form| %>
     <%= render "shared/item_form", form: form %>
-    <%= form.submit "登録", class: "btn btn-primary" %>
+    <%= form.submit "登録" %>
 <% end %>
 
-<%= link_to '戻る', seller_items_path, class: 'btn btn-secondary' %>
+<%= link_to '出品商品一覧へ', seller_items_path %>

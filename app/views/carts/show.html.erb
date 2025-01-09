@@ -1,4 +1,6 @@
-<h1>カートの中身</h1>
+<% @page_title = "カート" %>
+
+<h1><%= @page_title %></h1>
 
 <% if @cart_items.any? %>
   <table>
@@ -17,24 +19,24 @@
           <td><%= link_to cart_item.item.name, item_path(cart_item.item) %></td>
           <td>
             <%= form_with url: update_cart_cart_path(cart_item), method: :patch, local: true do |f| %>
-              <%= f.number_field :quantity, value: cart_item.quantity, min: 1, max: cart_item.item.stock, class: 'form-control', required: true %>
-              <%= f.submit '更新', class: 'btn btn-sm btn-primary' %>
+              <%= f.number_field :quantity, value: cart_item.quantity, min: 1, max: cart_item.item.stock, required: true %>
+              <%= f.submit '更新' %>
             <% end %>
           </td>
-          <td><%= cart_item.item.price %>円</td>
-          <td><%= cart_item.item.price * cart_item.quantity %>円</td>
+          <td><%= number_to_currency(cart_item.item.price, unit: "", precision: 0) %>円</td>
+          <td><%= number_to_currency(cart_item.item.price * cart_item.quantity, unit: "", precision: 0) %>円</td>
           <td>
-            <%= link_to '削除', delete_cart_cart_path(cart_item), method: :delete, class: 'btn btn-sm btn-danger', data: { confirm: '本当に削除しますか？' } %>
+            <%= link_to '削除', delete_cart_cart_path(cart_item), method: :delete, data: { confirm: '本当に削除しますか？' } %>
           </td>
         </tr>
       <% end %>
     </tbody>
   </table>
 
-  <h3>合計金額: <%= @cart_items.sum { |item| item.item.price * item.quantity } %>円</h3>
+  <h3>合計金額: <%= number_to_currency(@cart_items.sum { |item| item.item.price * item.quantity }, unit: "", precision: 0) %>円</h3>
 <% else %>
   <p>カートは空です。</p>
 <% end %>
 
-<%= link_to 'お買い物を続ける', root_path %> |
-<%= link_to '注文画面へ進む', new_order_path %>
+
+<div class="toolbar"><%= link_to '注文画面へ進む', new_order_path %></div>

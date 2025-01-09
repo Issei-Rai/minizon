@@ -1,5 +1,6 @@
-<!-- app/views/admin/users.html.erb -->
-<h1>アカウント一覧</h1>
+<% @page_title = "アカウント管理" %>
+
+<h1><%= @page_title %></h1>
 
 <%= link_to "管理者一覧", admin_admins_path %>
 
@@ -46,7 +47,7 @@
         <th>メールアドレス</th>
         <th>電話番号</th>
         <th>会員状態</th>
-        <th>操作</th> <!-- 操作カラム追加 -->
+        <th>操作</th> 
       </tr>
     </thead>
     <tbody>

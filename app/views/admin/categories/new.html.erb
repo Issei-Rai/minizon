@@ -1,13 +1,14 @@
-<h1>新しいカテゴリーを追加</h1>
-<%= render "shared/errors", obj: @category %>
-<%= form_with model: @category, url: admin_categories_path, local: true do |f| %>
-  <div>
-    <%= f.label :name, "カテゴリー名" %>
-    <%= f.text_field :name, class: "form-control" %>
-  </div>
+<% @page_title = "ジャンルを追加" %>
 
-  <div>
-    <%= f.submit "保存", class: "btn btn-primary" %>
-    <%= link_to "キャンセル", admin_categories_path, class: "btn btn-secondary" %>
-  </div>
+<h1><%= @page_title %></h1>
+
+<%= form_with model: @category, url: admin_categories_path, local: true do |f| %>
+  <%= render "shared/errors", obj: @category %>
+  <tr>
+    <th><%= f.label :name, "ジャンル名" %></th>
+    <td><%= f.text_field :name %></td>
+  </tr>
+  <div><%= f.submit "追加" %></div>
 <% end %>
+
+<div><%= link_to "ジャンル管理へ", admin_categories_path %></div>

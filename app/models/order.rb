@@ -12,7 +12,7 @@ class Order < ApplicationRecord
     # 住所は必須
     validates :address, presence: true, if: -> { new_address.blank? }
   
-    # 新規住所は一時的な属性
+    # 新規住所
     attr_accessor :new_address
   
 

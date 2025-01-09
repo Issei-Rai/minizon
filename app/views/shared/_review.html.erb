@@ -1,0 +1,11 @@
+<%= render "shared/errors", obj: @review %>
+<table class="attr">
+    <tr>
+        <th><%= f.label :rating, '評価 (1-5)' %></th>
+        <td><%= f.number_field :rating, in: 1..5, required: true %></td>
+    </tr>
+    <tr>
+        <th><%= f.label :content, 'コメント' %></th>
+        <td><%= f.text_area :content, rows: 5 %></td>
+    </tr>
+</table>

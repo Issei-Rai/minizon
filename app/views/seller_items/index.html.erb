@@ -1,6 +1,8 @@
-<h1>出品商品一覧</h1>
+<% @page_title = "出品商品一覧" %>
 
-<%= link_to '商品を新規登録', new_seller_item_path, class: 'btn btn-primary' %>
+<h1><%= @page_title %></h1>
+
+<%= link_to '商品を新規登録', new_seller_item_path %>
 
 <table>
   <thead>
@@ -14,9 +16,9 @@
       <tr>
         <td><%= link_to item.name, item_path(item) %></td>
         <td>
-          <%= link_to "画像", [item, :images] %> |
-          <%= link_to '編集', edit_seller_item_path(item), class: 'btn btn-warning' %> |
-          <%= link_to '削除', seller_item_path(item), method: :delete, data: { confirm: '本当に削除しますか？' }, class: 'btn btn-danger' %>
+          <%= link_to "画像", item_images_path(item) %> |
+          <%= link_to '編集', edit_seller_item_path(item) %> |
+          <%= link_to '削除', seller_item_path(item), method: :delete, data: { confirm: '本当に削除しますか？' } %>
         </td>
       </tr>
     <% end %>

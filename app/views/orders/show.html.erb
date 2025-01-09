@@ -1,5 +1,8 @@
-<h1>注文伝票</h1>
-<p>注文番号: <%= @order.id %></p>
+<% @page_title = "注文伝票" %>
+
+<h1><%= @page_title %></h1>
+
+<h2>注文番号: <%= @order.id %></h2>
 <h3>注文内容:</h3>
 <table>
   <thead>
@@ -18,31 +21,33 @@
       <tr>
         <td><%= link_to order_item.item.name, item_path(order_item.item) %></td>
         <td><%= order_item.quantity %></td>
-        <td><%= number_to_currency(order_item.price, unit: "¥", precision: 0) %></td>
-        <td><%= number_to_currency(order_item.price * order_item.quantity, unit: "¥", precision: 0) %></td>
+        <td><%= number_to_currency(order_item.price, unit: "", precision: 0) %>円</td>
+        <td><%= number_to_currency(order_item.price * order_item.quantity, unit: "", precision: 0) %>円</td>
         <td>
-            <% if order_item.delivery == 1 %>
-                <%= "配送準備中" %>
-            <% elsif order_item.delivery == 2 %>
-                <%= "配送完了" %>
-            <% elsif order_item.delivery == 3 %>
-                <%= "キャンセル" %>
-            <% elsif order_item.delivery == 4 %>
-                <%= "返品中" %>
-            <% elsif order_item.delivery == 5 %>
-                <%= "返品完了" %>    
-            <% else %>
-                <%= "状態不明" %>
-            <% end %>
+              <% if order_item.delivery == 1 %>
+                  <%= "未配送" %><br>
+              <% elsif order_item.delivery == 2 %>
+                  <%= "配送中" %><br>
+              <% elsif order_item.delivery == 3 %>
+                  <%= "配送完了" %><br>
+              <% elsif order_item.delivery == 4 %>
+                  <%= "キャンセル" %><br>
+              <% elsif order_item.delivery == 5 %>
+                  <%= "返品中" %><br>
+              <% elsif order_item.delivery == 6 %>
+                  <%= "返品完了" %><br>  
+              <% else %>
+                  <%= "状態不明" %>
+              <% end %>
         </td>
         <td>
             <%= order_item.order.new_address.present? ? order_item.order.new_address : order_item.order.address %>
         </td>
         <td>
             <% if order_item.delivery == 1 && @order.user == current_user %>
-                <%= button_to '商品をキャンセル', cancel_order_order_item_path(@order, order_item), method: :patch, class: 'btn btn-danger' %>
-            <% elsif order_item.delivery == 2 && @order.user == current_user %>
-                <%= button_to '商品を返品', return_order_order_item_path(@order, order_item), method: :patch, class: 'btn btn-warning' %>
+                <%= button_to 'キャンセル', cancel_order_order_item_path(@order, order_item), method: :patch, class: 'btn btn-danger' %>
+            <% elsif order_item.delivery == 3 && @order.user == current_user %>
+                <%= button_to '返品', return_order_order_item_path(@order, order_item), method: :patch, class: 'btn btn-warning' %>
             <% else %>
                 <%= "--" %>
             <% end %>
@@ -53,7 +58,7 @@
   </tbody>
 </table>
 
-<h3>合計金額: <%= number_to_currency(@order.total_price, unit: "¥", precision: 0) %></h3>
+<h3>合計金額: <%= number_to_currency(@order.total_price, unit: "", precision: 0) %>円</h3>
 
-<%= link_to '注文履歴を確認', orders_path, class: 'btn btn-secondary' %>
-<%= link_to 'ホームに戻る', root_path, class: 'btn btn-secondary' %>
+<div class="toolbar"><%= link_to '注文履歴を確認', orders_path %></div>
+

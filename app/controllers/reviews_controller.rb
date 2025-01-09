@@ -1,7 +1,10 @@
 class ReviewsController < ApplicationController
     before_action :login_required
     before_action :check_buyer, except: [:report]
-  
+    def index
+        @user = current_user
+    end
+
     # レビュー投稿ページの表示
     def new
       @item = Item.find(params[:item_id])
@@ -45,6 +48,18 @@ class ReviewsController < ApplicationController
       else
         redirect_to item_path(@review.item), alert: '通報に失敗しました。'
       end
+    end
+
+    #レビューの削除
+    def destroy
+        @review = Review.find(params[:id])
+        
+        if @review.user == current_user  # 現在のユーザーが投稿したレビューか確認
+          @review.destroy
+          redirect_to item_path(@review.item), notice: 'レビューを削除しました。'
+        else
+          redirect_to item_path(@review.item), alert: 'レビューの削除に失敗しました。'
+        end
     end
   
     private

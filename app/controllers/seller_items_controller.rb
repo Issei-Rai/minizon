@@ -1,6 +1,6 @@
 class SellerItemsController < ApplicationController
     before_action :login_required
-    before_action :ensure_seller, only: [:edit, :update, :destroy]
+    before_action :check_seller, only: [:edit, :update, :destroy]
 
     def index
         @items = current_user.items
@@ -40,11 +40,9 @@ class SellerItemsController < ApplicationController
 
     private
 
-    def ensure_seller
+    def check_seller
         unless current_user.status == 2 # 2が出品者の場合
         redirect_to root_path, alert: "出品者のみアクセスできます。"
         end
     end
-
-
 end

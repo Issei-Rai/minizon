@@ -38,7 +38,7 @@ class ItemImagesController < ApplicationController
   #更新
   def update
     @image = @item.images.find(params[:id])
-    @image.assign_attributes(params[:image]) # ストロングパラメータを使わない
+    @image.assign_attributes(params[:image]) 
     if @image.save
       redirect_to [@item,:images], notice: "画像を更新しました。"
     else

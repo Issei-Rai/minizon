@@ -4,9 +4,8 @@
 
 <%= form_for @user, as: "account", url: :account do |form| %>
     <%= render "shared/form", form: form %>
-    <div class="actions">
-    <%= form.submit "変更する" %>
+    <div><%= form.submit "更新" %></div>
   </div>
 <% end %>
 
-<div class="toolbar"><%= link_to "アカウントの詳細に戻る", account_path %></div>
+<div class="toolbar"><%= link_to "マイアカウントに戻る", account_path %></div>

@@ -8,15 +8,22 @@ class OrderItemsController < ApplicationController
   
       case @order_item.delivery
       when 1
-        # 配送準備中 -> 配送完了
+        # 未配送 -> 配送中
         if params[:order_item][:delivery].to_i == 2 && @order_item.update(delivery: 2)
           redirect_to manage_orders_path, notice: "配送状況が更新されました。"
         else
           redirect_to manage_orders_path, alert: "配送状況の更新に失敗しました。"
         end
-      when 4
-        # 返品中 -> 返品完了（出品者の権限）
-        if @order_item.update(delivery: 5)
+      when 2
+         # 配送中 -> 配送完了
+         if params[:order_item][:delivery].to_i == 3 && @order_item.update(delivery: 3)
+            redirect_to manage_orders_path, notice: "配送状況が更新されました。"
+          else
+            redirect_to manage_orders_path, alert: "配送状況の更新に失敗しました。"
+          end
+      when 5
+        # 返品中 -> 返品完了
+        if @order_item.update(delivery: 6)
           # 在庫復活
           @order_item.item.update(stock: @order_item.item.stock + @order_item.quantity)
           redirect_to manage_orders_path, notice: '返品処理が完了し、在庫が更新されました。'
@@ -31,8 +38,8 @@ class OrderItemsController < ApplicationController
     def return
       @order_item = OrderItem.find(params[:id])
   
-      if @order_item.delivery == 2 # 配送完了の場合のみ返品可能（購入者の権限）
-        if @order_item.update(delivery: 4)
+      if @order_item.delivery == 3 # 配送完了の場合のみ返品可能（購入者の権限）
+        if @order_item.update(delivery: 5)
           redirect_to order_path(@order_item.order), notice: '返品リクエストを送信しました。'
         else
           redirect_to order_path(@order_item.order), alert: '返品リクエストの送信に失敗しました。'
@@ -45,8 +52,8 @@ class OrderItemsController < ApplicationController
     def cancel
       @order_item = OrderItem.find(params[:id])
   
-      if @order_item.delivery == 1 # 配送準備中のみキャンセル可能
-        if @order_item.update(delivery: 3)
+      if @order_item.delivery == 1 # 未配送のみキャンセル可能
+        if @order_item.update(delivery: 4)
           # 在庫復活
           @order_item.item.update(stock: @order_item.item.stock + @order_item.quantity)
           redirect_to order_path(@order_item.order), notice: '商品をキャンセルしました。'

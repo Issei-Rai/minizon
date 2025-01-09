@@ -6,6 +6,9 @@ Rails.application.routes.draw do
   resources :users, only: [:show] do
     resource :favorite, only: [:create, :destroy]
   end
+  resources :favorites, only: [:index] do
+    resource :favorite_item, only: [:destroy]
+  end
 
   resource :cart, only: [:show] do
     post 'add', to: 'carts#add', as: 'add'
@@ -37,14 +40,14 @@ Rails.application.routes.draw do
   resources :items do
     resources :images, controller: "item_images"
     resource :favorite_item, only: [:create, :destroy]
-    resources :reviews, only: [:new, :create, :edit, :update] do
+    resources :reviews, only: [:new, :create, :edit, :update, :destroy] do
       member do
         patch :report
       end
     end
   end
   
-  
+  resources :reviews, only: [:index]
   resources :items, only: [:index, :show]
   resources :seller_items, only: [:index, :new, :create, :edit, :update, :destroy]
 

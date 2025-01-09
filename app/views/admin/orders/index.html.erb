@@ -18,7 +18,7 @@
       <tr>
         <td><%= order.id %></td>
         <td><%= order.created_at.strftime("%Y-%m-%d") %></td>
-        <td><%= number_to_currency(order.total_price, unit: "¥", precision: 0) %></td>
+        <td><%= number_to_currency(order.total_price, unit: "", precision: 0) %>円</td>
         <td>
           <% order.order_items.each do |order_item| %>
             <%= link_to order_item.item.name, item_path(order_item.item) %>（<%= order_item.quantity %>個）<br>
@@ -26,22 +26,22 @@
         </td>
         <td>
           <% order.order_items.each do |order_item| %>
-            <% case order_item.delivery %>
-            <% when 1 %>
-              配送準備中
-            <% when 2 %>
-              配送完了
-            <% when 3 %>
-              キャンセル
-            <% when 4 %>
-              返品中
-            <% when 5 %>
-              返品完了
-            <% else %>
-              状態不明
+              <% if order_item.delivery == 1 %>
+                  <%= "未配送" %><br>
+              <% elsif order_item.delivery == 2 %>
+                  <%= "配送中" %><br>
+              <% elsif order_item.delivery == 3 %>
+                  <%= "配送完了" %><br>
+              <% elsif order_item.delivery == 4 %>
+                  <%= "キャンセル" %><br>
+              <% elsif order_item.delivery == 5 %>
+                  <%= "返品中" %><br>
+              <% elsif order_item.delivery == 6 %>
+                  <%= "返品完了" %><br>  
+              <% else %>
+                  <%= "状態不明" %>
+              <% end %>
             <% end %>
-            <br>
-          <% end %>
         </td>
         <td>
           <%= order.new_address.present? ? order.new_address : order.address %>
@@ -53,8 +53,8 @@
         <td>
           <% order.order_items.each do |order_item| %>
             <%= form_with(model: order_item, url: admin_order_item_path(order_item), method: :patch, local: true) do |form| %>
-              <%= form.select :delivery, options_for_select([['配送準備中', 1], ['配送完了', 2], ['キャンセル', 3], ['返品中', 4], ['返品完了', 5]], order_item.delivery), {}, class: 'form-control' %>
-              <%= form.submit "更新", class: "btn btn-primary mt-2" %>
+              <%= form.select :delivery, options_for_select([['未配送', 1], ['配送中', 2], ['配送完了', 3], ['キャンセル', 4], ['返品中', 5], ['返品完了', 6]], order_item.delivery), {} %>
+              <%= form.submit "更新" %>
             <% end %>
           <% end %>
         </td>

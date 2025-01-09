@@ -4,7 +4,5 @@
 
 <%= form_for @user, as: "account", url: :account do |form| %>
     <%= render "shared/form", form: form %>
-    <div><%= form.submit %></div>
+    <div><%= form.submit "登録" %></div>
 <% end %>
-
-<%= link_to 'ログインはこちら', login_path %>

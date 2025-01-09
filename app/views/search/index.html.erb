@@ -1,11 +1,13 @@
-<h1>検索結果</h1>
+<% @page_title = "検索結果" %>
+
+<h1><%= @page_title %></h1>
 
 <% if @users.present? %>
   <h2>出品者一覧</h2>
   <ul>
     <% @users.each do |user| %>
       <li>
-        <%= link_to user.business_name, user_path(user) %> <!-- 出品者詳細ページへのリンク -->
+        <%= link_to user.business_name, user_path(user) %> 
         （出品数: <%= user.items.count %>）
       </li>
     <% end %>
@@ -17,8 +19,8 @@
   <ul>
     <% @items.each do |item| %>
       <li>
-        <%= link_to item.name, item_path(item) %> <!-- 商品詳細ページへのリンク -->
-        （価格: <%= number_to_currency(item.price, unit: "¥", precision: 0) %>, 出品者: <%= link_to item.user.business_name, user_path(item.user) %>）
+        <%= link_to item.name, item_path(item) %> 
+        （価格: <%= number_to_currency(item.price, unit: "", precision: 0) %>円, 出品者: <%= link_to item.user.business_name, user_path(item.user) %>）
       </li>
     <% end %>
   </ul>
@@ -28,6 +30,4 @@
   <p>検索結果が見つかりませんでした。</p>
 <% end %>
 
-<div class="actions">
-  <%= link_to 'ホームに戻る', root_path, class: 'btn btn-secondary' %>
-</div>
+<div class="toolbar"><%= link_to 'ホームに戻る', root_path %></div>

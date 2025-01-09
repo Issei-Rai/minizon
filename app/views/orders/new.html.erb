@@ -1,4 +1,6 @@
-<h1>注文内容確認</h1>
+<% @page_title = "注文内容確認" %>
+
+<h1><%= @page_title %></h1>
 
 <% if @cart_items.any? %>
   <table>
@@ -15,32 +17,30 @@
         <tr>
           <td><%= cart_item.item.name %></td>
           <td><%= cart_item.quantity %></td>
-          <td><%= cart_item.item.price %>円</td>
-          <td><%= cart_item.item.price * cart_item.quantity %>円</td>
+          <td><%= number_to_currency(cart_item.item.price, unit: "", precision: 0) %>円</td>
+          <td><%= number_to_currency(cart_item.item.price * cart_item.quantity, unit: "", precision: 0) %>円<br></td>
         </tr>
       <% end %>
     </tbody>
   </table>
 
-  <h3>合計金額: <%= @cart_items.sum { |item| item.item.price * item.quantity } %>円</h3>
+  <h3>合計金額: <%= number_to_currency(@cart_items.sum { |item| item.item.price * item.quantity }, unit: "", precision: 0) %>円</h3>
 
   <%= form_with model: @order, local: true do |f| %>
-    <div class="form-group">
-      <%= f.label :address, '現在の住所' %>
-      <%= f.text_field :address, value: current_user.address, disabled: true %>  <!-- ユーザーの現在の住所を表示 -->
-    </div>
-  
-    <div class="form-group">
-      <%= f.label :new_address, '新しい配送先住所' %>
-      <%= f.text_field :new_address, class: 'form-control', placeholder: '新しい住所を入力' %>  <!-- 新しい住所を入力 -->
-    </div>
-  
-    <%= f.submit '注文確定', class: 'btn btn-primary' %>
+    <table>
+    <tr>
+      <th><%= f.label :address, '現在の住所' %></th>
+      <td><%= f.text_field :address, value: current_user.address, disabled: true %></td>
+    </tr>
+    <tr>
+      <th><%= f.label :new_address, '新しい配送先住所' %></th>
+      <td><%= f.text_field :new_address, class: 'form-control', placeholder: '新しい住所を入力' %></td>
+    </tr>
+    </table>
+    <div><%= f.submit '注文確定' %></div>
   <% end %>
-  
-  
-  
-
 <% else %>
   <p>カートが空です。</p>
 <% end %>
+
+<div class="toolbar"><%= link_to "カートに戻る", cart_path %></div>

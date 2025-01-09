@@ -1,6 +1,6 @@
 class OrdersController < ApplicationController
     before_action :login_required
-    before_action :check_user, only: [:create]
+    before_action :check_buyer, only: [:create]
     before_action :check_seller, only: [:manage_orders]
   
     def new
@@ -20,7 +20,7 @@ class OrdersController < ApplicationController
             item: cart_item.item,
             quantity: cart_item.quantity,
             price: cart_item.item.price, # 商品の価格を保存
-            delivery: 1 # 仮の配送方法
+            delivery: 1 
           )
         end
       
@@ -71,7 +71,7 @@ class OrdersController < ApplicationController
       params.require(:order).permit(:new_address, order_items_attributes: [:item_id, :quantity])
     end
   
-    def check_user
+    def check_buyer
       unless current_user.status == 1 # 購入者（status == 1）のみ
         redirect_to root_path, alert: '購入者としてログインしてください。'
       end

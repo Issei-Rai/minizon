@@ -1,38 +1,32 @@
 <%= render "shared/errors", obj: @item %>
 <table class ="attr">
 
-<div>
-<%= form.label :name, "商品名" %>
-<%= form.text_field :name, class: "form-control" %>
-</div>
-
-<div>
-<%= form.label :code, "型番" %>
-<%= form.text_field :code, class: "form-control" %>
-</div>
-
-<div>
-<%= form.label :stock, "在庫数" %>
-<%= form.number_field :stock, class: "form-control", min: 0 %>
-</div>
-
-<div>
-<%= form.label :new, "新品" %>
-<%= form.check_box :new, class: "form-check-input" %>
-</div>
-
-<div>
-<%= form.label :price, "商品価格（税込み）" %>
-<%= form.number_field :price, class: "form-control", min: 0 %>
-</div>
-
-<div>
-<%= form.label :description, "商品説明" %>
-<%= form.text_area :description, class: "form-control" %>
-</div>
-
-<div>
-<%= form.label :category_id, "カテゴリー" %>
-<%= form.collection_select :category_id, Category.all, :id, :name, prompt: "カテゴリーを選択", class: "form-control" %>
-</div>
+<tr>
+    <th><%= form.label :name, "商品名" %></th>
+    <td><%= form.text_field :name %></td>
+</tr>
+<tr>
+    <th><%= form.label :code, "型番" %></th>
+    <td><%= form.text_field :code %></td>
+</tr>
+<tr>
+    <th><%= form.label :stock, "在庫数" %></th>
+    <td><%= form.number_field :stock, min: 0 %></td>
+</tr>
+<tr>
+    <th><%= form.label :new, "新品" %></th>
+    <td><%= form.check_box :new %></td>
+</tr>
+<tr>
+    <th><%= form.label :price, "商品価格（税込み）" %></th>
+    <td><%= form.number_field :price, min: 0 %></td>
+</tr>
+<tr>
+    <th><%= form.label :description, "商品説明" %></th>
+    <td><%= form.text_area :description %></td>
+</th>
+<tr>
+    <th><%= form.label :category_id, "ジャンル" %></th>
+    <td><%= form.collection_select :category_id, Category.all, :id, :name, prompt: "ジャンルを選択" %></td>
+</tr>
 </table>

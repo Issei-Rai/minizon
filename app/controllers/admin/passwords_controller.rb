@@ -1,6 +1,6 @@
 class Admin::PasswordsController < Admin::Base
     def edit
-      @admin = Admin.find(params[:admin_id])  # ここで正しいAdminを取得
+      @admin = Admin.find(params[:admin_id])  
     end
   
     def update

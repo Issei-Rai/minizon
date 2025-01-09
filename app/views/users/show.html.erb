@@ -1,18 +1,18 @@
+<% @page_title = "出品商品" %>
+
 <h2><%= @user.business_name %> さんの出品商品</h2>
 
-<% if current_user && !current_admin && current_user != @user %> <!-- 自身のアカウントではない場合のみ表示 -->
+<% if current_user && !current_admin && current_user != @user %> 
   <% if current_user.favorites.exists?(@user.id) %>
-    ★ <!-- お気に入りに登録されている場合 -->
-    <%= link_to 'お気に入り解除', user_favorite_path(@user), method: :delete, class: 'btn btn-danger' %>
+    ★ <%= link_to 'お気に入り解除', user_favorite_path(@user), method: :delete %>
   <% else %>
-    ☆ <!-- お気に入り登録されていない場合 -->
-    <%= link_to 'お気に入り登録', user_favorite_path(@user), method: :post, class: 'btn btn-primary' %>
+    ☆ <%= link_to 'お気に入り登録', user_favorite_path(@user), method: :post %>
   <% end %>
 <% elsif current_user && !current_admin %>
-  <!-- ログインしていて Admin でない場合 -->
+
 <% else %>
-  <% unless current_admin %> <!-- Admin ではない場合にのみ表示 -->
-    <%= link_to 'ログインしてお気に入り登録', login_path, class: 'btn btn-secondary' %>
+  <% unless current_admin %> 
+    <%= link_to 'ログインしてお気に入り登録', login_path %>
   <% end %>
 <% end %>
 
@@ -26,4 +26,4 @@
   <% end %>
 </ul>
 
-<p><%= link_to '戻る', request.referer, class: 'btn btn-secondary' %>
+<p><%= link_to '戻る', request.referer %>
