@@ -1,8 +1,14 @@
 class ReviewsController < ApplicationController
-    before_action :login_required
-    before_action :check_buyer, except: [:report]
-    def index
+    before_action :login_required, except: [:index]
+    before_action :check_buyer, except: [:report, :index]
+
+    def my_reviews
         @user = current_user
+    end
+
+    def index
+        @item = Item.find(params[:item_id]) 
+        @reviews = @item.reviews 
     end
 
     # レビュー投稿ページの表示

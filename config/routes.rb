@@ -40,14 +40,14 @@ Rails.application.routes.draw do
   resources :items do
     resources :images, controller: "item_images"
     resource :favorite_item, only: [:create, :destroy]
-    resources :reviews, only: [:new, :create, :edit, :update, :destroy] do
+    resources :reviews do
       member do
         patch :report
       end
     end
   end
   
-  resources :reviews, only: [:index]
+  get 'my_reviews', to: 'reviews#my_reviews', as: 'my_reviews'
   resources :items, only: [:index, :show]
   resources :seller_items, only: [:index, :new, :create, :edit, :update, :destroy]
 
@@ -66,14 +66,23 @@ Rails.application.routes.draw do
     end
     resources :orders, only: [:index]
     resources :order_items, only: [:update]
-  end
-
-  resources :rooms, only: [:index, :new, :create, :show] do
-    resources :messages, only: [:create]
-    collection do
-      post :search_user
+    resources :rooms, only: [:index, :show, :create] do
+      resources :messages, only: [:create]
+      collection do
+        get :search
+        post :create_user_chat
+      end
     end
   end
+
+  resources :rooms, only: [:index, :show, :create] do
+    resources :messages, only: [:create]
+    collection do
+      get :search
+      post :create_admin_chat
+    end
+  end
+
   
 
   get 'search', to: 'search#index', as: 'search'

@@ -1,4 +1,5 @@
 class Entry < ApplicationRecord
-    belongs_to :user
+    belongs_to :user, optional: true
+    belongs_to :admin, optional: true
     belongs_to :room
 end

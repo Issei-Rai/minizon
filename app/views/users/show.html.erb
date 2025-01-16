@@ -1,6 +1,17 @@
 <% @page_title = "出品商品" %>
 
 <h2><%= @user.business_name %> さんの出品商品</h2>
+<div>
+  <% if current_user && current_user != @user %>
+    <%= form_with url: rooms_path(user_id: @user.id), method: :post do %>
+      <%= submit_tag '問い合わせを開始' %>
+    <% end %>
+  <% elsif current_admin %>
+    <%= form_with url: create_user_chat_admin_rooms_path(user_id: @user.id), method: :post do %>
+      <%= submit_tag '問い合わせを開始' %>
+    <% end %>
+  <% end %>
+</div>
 
 <% if current_user && !current_admin && current_user != @user %> 
   <% if current_user.favorites.exists?(@user.id) %>
@@ -9,21 +20,27 @@
     ☆ <%= link_to 'お気に入り登録', user_favorite_path(@user), method: :post %>
   <% end %>
 <% elsif current_user && !current_admin %>
-
 <% else %>
   <% unless current_admin %> 
     <%= link_to 'ログインしてお気に入り登録', login_path %>
   <% end %>
 <% end %>
 
-<ul>
+<div class="product-grid">
   <% if @items.present? %>
     <% @items.each do |item| %>
-      <li><%= link_to item.name, item_path(item) %></li>
+      <div class="product-item">
+        <div class="item-image">
+          <% if item.item_picture.attached? %>
+            <%= image_tag item.item_picture.variant(resize: "128x128"), alt: item.name %>
+          <% end %>
+        </div>
+        <%= link_to item.name, item_path(item), class: "product-name" %>
+      </div>
     <% end %>
   <% else %>
     <p>現在、出品している商品はありません。</p>
   <% end %>
-</ul>
+</div>
 
 <p><%= link_to '戻る', request.referer %>

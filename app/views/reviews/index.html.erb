@@ -1,34 +1,39 @@
-<% @page_title = "行ったレビュー一覧" %>
+<h2><%= @item.name %> のレビュー一覧</h2>
 
-<h1><%= @page_title %></h1>
-<% if current_user.reviews.any? %>
-  <ul>
-    <% current_user.reviews.each do |review| %>
-        <table>
-            <tr>
-                <th>商品名</th>
-                <td><%= link_to review.item.name, item_path(review.item) %></td>
-            </tr>
-            <tr>
-                <th>評価</th>
-                <td><%= review.rating || 'なし' %></td>
-            </tr>
-            <tr>
-                <th>コメント</th>
-                <td><%= review.content.presence || 'なし' %></td>
-            </tr>  
-            <tr>
-                <th>操作</th>
-                <td>
-                    <%= link_to '編集', edit_item_review_path(review.item, review) %> |
-                    <%= link_to '削除', item_review_path(review.item, review), method: :delete, data: { confirm: '本当に削除しますか？' } %>
-                </td>
-            </tr>          
-        </table>
-    <% end %>
-  </ul>
+<% if @item.reviews.exists? %>
+  <% @item.reviews.each do |review| %>
+    <table class="attr">
+      <tr>
+        <th>投稿者</th>
+        <td><%= review.user.business_name %></td>
+      </tr>
+      <tr>
+        <th>評価</th>
+        <td><%= review.rating || 'なし' %></td>
+      </tr>
+      <tr>
+        <th>コメント</th>
+        <td><%= review.content.presence || 'なし' %></td>
+      </tr>
+      <tr>
+        <th>操作</th>
+        <td>
+          <% if current_user && current_user.status == 1 %>
+            <% if review.user == current_user %>
+              <%= link_to '編集', edit_item_review_path(@item, review) %> |
+              <%= link_to '削除', item_review_path(@item, review), method: :delete, data: { confirm: '本当に削除しますか？' } %>
+            <% else %>
+              <%= button_to '通報する', report_item_review_path(@item, review), method: :patch, data: { confirm: 'このレビューを通報しますか？' } %>
+            <% end %>
+          <% else %>
+            <%= button_to '通報する', report_item_review_path(@item, review), method: :patch, data: { confirm: 'このレビューを通報しますか？' } %>
+          <% end %>
+        </td>
+      </tr>
+    </table>
+  <% end %>
 <% else %>
   <p>まだレビューはありません。</p>
 <% end %>
 
-<div class="toolbar"><%= link_to "マイアカウントに戻る", account_path %></div>
+<%= link_to '商品ページに戻る', item_path(@item) %>

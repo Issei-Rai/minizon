@@ -77,10 +77,12 @@ ActiveRecord::Schema[7.0].define(version: 2025_01_08_115211) do
   end
 
   create_table "entries", force: :cascade do |t|
-    t.integer "user_id", null: false
     t.integer "room_id", null: false
+    t.integer "user_id"
+    t.integer "admin_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["admin_id"], name: "index_entries_on_admin_id"
     t.index ["room_id"], name: "index_entries_on_room_id"
     t.index ["user_id"], name: "index_entries_on_user_id"
   end
@@ -130,15 +132,14 @@ ActiveRecord::Schema[7.0].define(version: 2025_01_08_115211) do
   end
 
   create_table "messages", force: :cascade do |t|
-    t.integer "user_id", null: false
-    t.integer "item_id"
+    t.text "content", null: false
     t.integer "room_id", null: false
-    t.string "subject"
-    t.string "message", null: false
+    t.integer "user_id"
+    t.integer "admin_id"
     t.boolean "status", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["item_id"], name: "index_messages_on_item_id"
+    t.index ["admin_id"], name: "index_messages_on_admin_id"
     t.index ["room_id"], name: "index_messages_on_room_id"
     t.index ["user_id"], name: "index_messages_on_user_id"
   end
@@ -179,10 +180,9 @@ ActiveRecord::Schema[7.0].define(version: 2025_01_08_115211) do
   end
 
   create_table "rooms", force: :cascade do |t|
-    t.integer "message_id"
+    t.boolean "admin_chat", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["message_id"], name: "index_rooms_on_message_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -202,4 +202,10 @@ ActiveRecord::Schema[7.0].define(version: 2025_01_08_115211) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "entries", "admins"
+  add_foreign_key "entries", "rooms"
+  add_foreign_key "entries", "users"
+  add_foreign_key "messages", "admins"
+  add_foreign_key "messages", "rooms"
+  add_foreign_key "messages", "users"
 end

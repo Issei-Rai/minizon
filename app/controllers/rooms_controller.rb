@@ -1,43 +1,52 @@
 class RoomsController < ApplicationController
     before_action :login_required
   
-    # 問い合わせ管理（ユーザーが行った問い合わせ一覧を表示）
+    # ユーザー同士のチャットルーム一覧
     def index
-        @user_rooms = current_user.rooms.includes(:entries)  # ユーザーが参加しているルームを取得
-      end
-  
-    # ユーザーへの問い合わせ作成
-    def create
-        @room = Room.new
-        # messagesパラメータからsubjectとmessageを受け取る
-        @message = @room.messages.build(user: current_user, subject: params[:messages][:subject], message: params[:messages][:message]) # messageフィールドを使用
-      
-        if params[:entry_user_id].present?  # 他のユーザーへの問い合わせ
-          entry = Entry.create(user_id: params[:entry_user_id], room_id: @room.id)
-        else  # 管理者への問い合わせ
-          entry = Entry.create(user_id: Admin.first.id, room_id: @room.id)  # 管理者のユーザーID
-        end
-      
-        if @room.save
-          redirect_to room_path(@room), notice: '問い合わせが作成されました'
-        else
-          render :new
-        end
+      @rooms = current_user.rooms
     end
-      
   
-    # 問い合わせ詳細（チャットの履歴）
+    # チャットルームの詳細
     def show
       @room = Room.find(params[:id])
       @messages = @room.messages
-      @message = @room.messages.build
+      @message = Message.new
     end
   
-    # ユーザー検索フォーム
-    def search_user
-      if params[:business_name].present?
-        @searched_user = User.find_by(business_name: params[:business_name])
-      end
+    # ユーザー検索
+    def search
+      @users = User.where('business_name LIKE ?', "%#{params[:query]}%").where.not(id: current_user.id)
     end
+  
+    # ユーザー同士のチャットを作成
+    def create
+      user2 = User.find(params[:user_id]) # チャット相手のユーザー
+  
+      # 既存のユーザー同士のルームを検索
+      @room = Room.joins(:entries)
+                  .where(admin_chat: false, entries: { user_id: [current_user.id, user2.id] })
+                  .group(:id)
+                  .having('COUNT(entries.user_id) = 2')
+                  .first
+  
+      # 既存ルームがない場合、新規作成
+      @room ||= Room.create_user_chat(current_user, user2)
+  
+      redirect_to @room # ルーム詳細へリダイレクト
+    end
+  
+    # 管理者とのチャットを作成
+    def create_admin_chat
+      # 管理者チャットが既にあるかを確認
+      @room = Room.joins(:entries)
+                  .where(admin_chat: true, entries: { user_id: current_user.id })
+                  .first
+  
+      # 既存の管理者チャットがない場合、新規作成
+      @room ||= Room.create_admin_chat(current_user)
+  
+      redirect_to @room # 管理者チャットルームにリダイレクト
+    end
+
   end
   

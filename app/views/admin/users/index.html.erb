@@ -1,7 +1,8 @@
 <% @page_title = "アカウント管理" %>
 
 <h1><%= @page_title %></h1>
-
+<p>ユーザーの注文履歴とレビューは詳細から確認できます。</p>
+<p>ユーザーへの問い合わせも詳細から行えます。</p>
 <%= link_to "管理者一覧", admin_admins_path %>
 
 <%= form_with url: admin_users_path, method: :get, local: true do |form| %>
@@ -21,6 +22,16 @@
   </div>
 
   <div>
+    <%= form.label :family_name, "姓" %>
+    <%= form.text_field :family_name, value: params[:family_name] %>
+  </div>
+
+  <div>
+    <%= form.label :given_name, "名" %>
+    <%= form.text_field :given_name, value: params[:given_name] %>
+  </div>
+
+  <div>
     <%= form.submit "検索" %>
   </div>
 <% end %>
@@ -36,6 +47,12 @@
     <% end %>
     <% if params[:phonenumber].present? %>
       電話番号: <%= params[:phonenumber] %>
+    <% end %>
+    <% if params[:family_name].present? %>
+      姓: <%= params[:family_name] %>
+    <% end %>
+    <% if params[:given_name].present? %>
+      名: <%= params[:given_name] %>
     <% end %>
   </p>
   

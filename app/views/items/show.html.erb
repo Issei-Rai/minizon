@@ -14,8 +14,9 @@
 </div>
 
 <div class="image">
-  <%= the_first_image(@item) %>
-  <%= other_images(@item) %>
+  <% if @item.item_picture.attached? %>
+  <%= image_tag @item.item_picture.variant(resize:"128x128") %>
+  <% end %>
 </div>
 <table class="attr">
     <tr>
@@ -66,7 +67,7 @@
 <% end %>
 
 
-<h2>レビュー一覧</h2>
+<h2>レビュー</h2>
 
 <div class="review">
   <% if current_user && current_user.status == 1 %> 
@@ -77,39 +78,44 @@
 </div>
 
 <% if @item.reviews.exists? %>
-  <% @item.reviews.each do |review| %>
-    <table class="attr">
-      <tr>
-        <th>投稿者</th>
-        <td><%= review.user.business_name %></td>
-      </tr>
-      <tr>
-        <th>評価</th>
-        <td><%= review.rating || 'なし' %></td>
-      </tr>
-      <tr>
-        <th>コメント</th>
-        <td><%= review.content.presence || 'なし' %></td>
-      </tr>
-      <tr>
-        <th>操作</th>
-        <td>
-          <% if current_user && current_user.status == 1 %>
-            <% if review.user == current_user %>
-              <%= link_to '編集', edit_item_review_path(@item, review) %> |
-              <%= link_to '削除', item_review_path(@item, review), method: :delete, data: { confirm: '本当に削除しますか？' } %>
-            <% else %>
-              <%= button_to '通報する', report_item_review_path(@item, review), method: :patch, data: { confirm: 'このレビューを通報しますか？' } %>
-            <% end %>
+  <table class="attr">
+    <tr>
+      <th>投稿者</th>
+      <td><%= @item.reviews.first.user.business_name %></td>
+    </tr>
+    <tr>
+      <th>評価</th>
+      <td><%= @item.reviews.first.rating || 'なし' %></td>
+    </tr>
+    <tr>
+      <th>コメント</th>
+      <td><%= @item.reviews.first.content.presence || 'なし' %></td>
+    </tr>
+    <tr>
+      <th>操作</th>
+      <td>
+        <% if current_user && current_user.status == 1 %>
+          <% if @item.reviews.first.user == current_user %>
+            <%= link_to '編集', edit_item_review_path(@item, @item.reviews.first) %> |
+            <%= link_to '削除', item_review_path(@item, @item.reviews.first), method: :delete, data: { confirm: '本当に削除しますか？' } %>
           <% else %>
-              <%= button_to '通報する', report_item_review_path(@item, review), method: :patch, data: { confirm: 'このレビューを通報しますか？' } %>
+            <%= button_to '通報する', report_item_review_path(@item, @item.reviews.first), method: :patch, data: { confirm: 'このレビューを通報しますか？' } %>
           <% end %>
-        </td>
-      </tr>
-    </table>
-  <% end %>
+        <% else %>
+            <% if current_user %>
+              <%= button_to '通報する', report_item_review_path(@item, @item.reviews.first), method: :patch, data: { confirm: 'このレビューを通報しますか？' } %>
+            <% else %>
+              <p><%= link_to 'ログインして通報する', login_path %> </p>
+            <% end %>
+        <% end %>
+      </td>
+    </tr>
+  </table>
+
+  <%= link_to 'すべてのレビューを見る', item_reviews_path(@item) %>
 <% else %>
   <p>まだレビューはありません。</p>
 <% end %>
+
 
 <div class="toolbar"><%= link_to '戻る', request.referer || root_path %></div>

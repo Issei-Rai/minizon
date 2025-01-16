@@ -1,5 +1,18 @@
 <%= render "shared/errors", obj: @item %>
 <table class ="attr">
+<tr>
+    <th><%= form.label :new_item_picture, "商品画像" %></th>
+        <td>
+            <div><%= form.file_field :new_item_picture %></div>
+            <% if @item.item_picture.attached? %>
+                <div>
+                    <%= image_tag @item.item_picture.variant(resize: "128x128") %>
+                    <%= form.check_box :remove_item_picture %>
+                    <%= form.label :remove_item_picture, "画像を削除" %>
+                </div>
+            <% end %>
+        </td>
+</tr>
 
 <tr>
     <th><%= form.label :name, "商品名" %></th>

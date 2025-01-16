@@ -1,0 +1,15 @@
+<h1>管理者向けメッセージ一覧</h1>
+
+<% @rooms.each do |room| %>
+  <div>
+    <h3><%= link_to room.name, room_path(room) %></h3>
+    <div class="messages">
+      <% room.messages.each do |message| %>
+        <div class="message">
+          <strong><%= message.user ? message.user.name : message.admin.name %>:</strong>
+          <p><%= message.content %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

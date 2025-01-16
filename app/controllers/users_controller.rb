@@ -2,6 +2,7 @@ class UsersController < ApplicationController
     before_action :check_seller, only: [:seller_top]
     def top
       @top_items = Item.order_by_favorites.limit(10)
+      @categories = Category.all.shuffle.first(4)
     end
 
     def seller_top
@@ -9,7 +10,7 @@ class UsersController < ApplicationController
 
     def show
       @user = User.find(params[:id])
-      @items = @user.items.where(status: 1) 
+      @items = @user.items.where(status: 1)
     end
 
 

@@ -1,0 +1,7 @@
+<h1>ユーザー検索</h1>
+
+<% @users.each do |user| %>
+  <div>
+    <%= link_to user.name, new_room_path(user_id: current_user.id, admin_id: user.id) %>
+  </div>
+<% end %>

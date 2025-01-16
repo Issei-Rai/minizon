@@ -1,0 +1,17 @@
+<!-- app/views/rooms/search.html.erb -->
+<h1>ユーザー検索</h1>
+<%= form_tag(search_rooms_path, method: :get) do %>
+  <%= text_field_tag :query, nil, placeholder: 'ビジネス名で検索' %>
+  <%= submit_tag '検索' %>
+<% end %>
+
+<% @users.each do |user| %>
+  <div>
+    <h3><%= user.business_name %>さん</h3>
+    <%= link_to '問い合わせ', rooms_path(user_id: user.id), method: :post %>
+  </div>
+<% end %>
+
+<%= link_to "問い合わせ一覧へ", rooms_path %>
+
+

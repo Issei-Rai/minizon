@@ -27,11 +27,20 @@
 <ul class="toolbar">
     <%= menu_link_to "アカウント情報の編集", edit_account_path %>
     <%= menu_link_to "パスワードの変更", edit_password_path %>
+    <% if current_user.status == 2 || current_user.status == 1 %>
+        <% if current_user.status == 2 && current_user.items.joins(:order_items).where(order_items: { delivery: [1, 2] }).empty? || current_user.status == 1 && current_user.orders.joins(:order_items).where(order_items: { delivery: [1, 2] }).empty? %>
+            <%= menu_link_to 'アカウントの削除', account_path, method: :delete, data: { confirm: '本当に削除しますか？' } %>
+        <% else %>
+            <p>未配送または配送中の商品があるため、アカウントを削除できません。</p>
+        <% end %>
+    <% end %>
 </ul>
+
+
 <ul class="toolbar">
-    <%= menu_link_to "問い合わせ管理（まだ）", rooms_path %>
+    <%= menu_link_to "問い合わせ管理", rooms_path %>
     <% if current_user.status == 1 %>
-        <%= menu_link_to "行ったレビュー一覧", reviews_path %>
+        <%= menu_link_to "行ったレビュー一覧", my_reviews_path %>
     <% end %>
     <%= menu_link_to "お気に入り履歴", favorites_path %>
 </ul>

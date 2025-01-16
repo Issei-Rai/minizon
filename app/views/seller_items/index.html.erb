@@ -16,7 +16,7 @@
       <tr>
         <td><%= link_to item.name, item_path(item) %></td>
         <td>
-          <%= link_to "画像", item_images_path(item) %> |
+          <%# <%= link_to "画像", item_images_path(item) |  %>
           <%= link_to '編集', edit_seller_item_path(item) %> |
           <%= link_to '削除', seller_item_path(item), method: :delete, data: { confirm: '本当に削除しますか？' } %>
         </td>

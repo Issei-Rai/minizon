@@ -33,10 +33,32 @@ class AccountsController < ApplicationController
 
     
     def destroy
-        @user = current_user
-        @user.destroy
-        cookies.delete(:user_id)
-        redirect_to root_path, notice: 'アカウントを削除しました。'
+      @user = current_user
+      if @user.destroy
+        redirect_to root_path, notice: "アカウントが削除されました。"
+      else
+        redirect_to account_path, alert: @user.errors.full_messages.to_sentence
+      end
+    end
+
+    def chat
+      @user = User.find(params[:id])
+      @current_entry = Entry.where(user_id: current_user.id)
+      @another_entry = Entry.where(user_id: @user.id)
+      unless @user.id == current_user.id
+        @current_entry.each do |current|
+          @another_entry.each do |another|
+            if current.room_id == another.room_id
+              @is_room = true
+              @room_id = current.room_id
+            end
+          end
+        end
+        unless @is_room
+          @room = Room.new
+          @entry = Entry.new
+        end
+      end
     end
 
   end

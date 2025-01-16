@@ -8,6 +8,7 @@ class SellerItemsController < ApplicationController
 
     def new
         @item =Item.new
+
     end
 
     def create

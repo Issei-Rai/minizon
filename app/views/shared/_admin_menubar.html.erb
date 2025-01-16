@@ -1,9 +1,10 @@
 <nav class="menubar" id="admin-menubar">
         <li><%= link_to '管理者TOP', admin_root_path %></li>
-        <li><%= link_to 'アカウント管理', admin_users_path %></li>
-        <li><%= link_to 'カテゴリー管理', admin_categories_path %></li>
+        <li><%= link_to 'アカウント管理（アカウント検索もこちら）', admin_users_path %></li>
+        <li><%= link_to 'ジャンル管理', admin_categories_path %></li>
         <li><%= link_to '商品管理', admin_items_path %></li>
         <li><%= link_to '注文管理', admin_orders_path %></li>
         <li><%= link_to 'レビュー管理', admin_reviews_path %></li>
+        <li><%= link_to '問い合わせ管理', admin_rooms_path %></li>
         <li><%= link_to 'ログアウト', logout_path, method: :delete %></li>
 </nav>

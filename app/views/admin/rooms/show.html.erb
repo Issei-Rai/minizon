@@ -1,0 +1,20 @@
+<h1><%= @room.partner_name(nil, current_admin) %>さんとの問い合わせルーム</h1>
+<%= render "shared/errors", obj: @message %>
+
+<%= form_with(model: @message, url: admin_room_messages_path(@room), method: :post) do |form| %>
+  <%= form.text_area :content %>
+  <%= form.submit '送信' %>
+<% end %>
+
+<% @room.messages.each do |message| %>
+    <% if message.content.present? && message.content.length < 500 %>  
+        <div>
+            <strong><%= message.admin_id.present? ? "管理者" : message.user.business_name %>:</strong>
+            <p><%= message.content %></p>
+        </div>
+    <% end %>
+<% end %>
+
+
+
+<%= link_to "問い合わせ一覧へ", admin_rooms_path %>

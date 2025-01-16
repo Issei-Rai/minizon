@@ -32,10 +32,14 @@ class Admin::CategoriesController < Admin::Base
     end
 
     def destroy
-        @category = Category.find(params[:id])
-        @category.destroy
+      @category = Category.find(params[:id])
+      if @category.destroy
         redirect_to admin_categories_path, notice: "カテゴリーを削除しました。"
+      else
+        redirect_to admin_categories_path, alert: @category.errors.full_messages.to_sentence
+      end
     end
+    
   
   end
   

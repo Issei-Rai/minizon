@@ -29,6 +29,7 @@
           <% else %>
             <%= link_to '再出品', toggle_status_admin_item_path(item), method: :patch, data: { confirm: '本当に再出品しますか？' } %>
           <% end %>
+          | <%= link_to '削除', admin_item_path(item), method: :delete, data: { confirm: '本当に削除しますか？' }, class: 'btn btn-danger' %>
         </td>
       </tr>
     <% end %>

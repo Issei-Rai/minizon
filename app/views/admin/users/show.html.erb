@@ -1,5 +1,9 @@
 <h1><%= @user.business_name %> の詳細</h1>
-
+<div>
+    <%= form_with url: create_user_chat_admin_rooms_path(user_id: @user.id), method: :post do %>
+      <%= submit_tag '問い合わせを開始' %>
+    <% end %>
+</div>
 <table class="table">
   <tr>
     <th>フルネーム</th>

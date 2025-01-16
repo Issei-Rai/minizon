@@ -1,12 +1,7 @@
-# カテゴリーの作成
-categories = [
-  { name: '家電' },
-  { name: '家具' },
-  { name: 'ファッション' },
-  { name: '食品' },
-  { name: 'おもちゃ' }
-]
+category = ["家電&カメラ", "生活用品・キッチン用品", "ファッション", "書籍", "エンターテイメント", "パソコン・オフィス用品","おもちゃ&ホビー","コスメ・健康・医薬品", "スポーツ・アウトドア","インテリア","楽器","車&バイク"]
 
-categories.each do |category|
-  Category.find_or_create_by!(category)
+category.each do |name|
+      Category.create!(
+        name: name
+      )
 end

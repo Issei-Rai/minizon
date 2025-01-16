@@ -2,17 +2,41 @@
 
 <h1>ようこそ SenMallへ</h1>
 
-<h2>人気商品</h2>
-<% if @top_items.present? %>
-  <ul>
-    <% @top_items.each do |item| %>
-      <li>
-        <%= link_to item.name, item_path(item) %>
-        （価格: <%= number_to_currency(item.price, unit: "¥", precision: 0) %>、
-        お気に入り数: <%= item.favorite_items.count %>）
-      </li>
-    <% end %>
-  </ul>
-<% else %>
-  <p>現在人気商品はありません。</p>
+<% @categories.each do |category| %>
+  <h2><%= category.name %> の人気商品</h2>
+  <% popular_items = category.popular_items.order(:id).limit(3) %> <!-- 3つの人気商品をID順で表示 -->
+  
+  <% if popular_items.present? %>
+    <div class="product-grid">
+      <% popular_items.each do |item| %>
+        <div class="product-item">
+          <div class="image">
+            <% if item.item_picture.attached? %>
+              <%= image_tag item.item_picture.variant(resize: "128x128"), alt: item.name %>
+            <% end %>
+          </div>
+          <div class="product-details">
+            <%= link_to item.name, item_path(item), class: "product-name" %><br>
+            
+            <% # 商品のレビューの平均評価を計算 %>
+            <% average_rating = item.reviews.average(:rating).to_f %>
+            <% review_count = item.reviews.count %> <!-- レビュー数を取得 -->
+            
+            <% if average_rating > 0 %>
+              評価: <%= average_rating.round(1) %> / 5.0 (<%= review_count %> 件のレビュー)<br>
+            <% else %>
+              評価: まだレビューはありません。<br>
+            <% end %>
+            
+            価格: <%= number_to_currency(item.price, unit: "", precision: 0) %>円<br>
+            
+            <!-- IDの表示 -->
+            商品ID: <%= item.id %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p>商品が登録されていません。</p>
+  <% end %>
 <% end %>

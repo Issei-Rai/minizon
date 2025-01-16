@@ -14,7 +14,15 @@ class Order < ApplicationRecord
   
     # 新規住所
     attr_accessor :new_address
+    
+    # バリデーション: order_itemsが空の場合は保存しない
+    validate :must_have_order_items
+
+    private
   
+    def must_have_order_items
+      errors.add(:order_items, "が存在しません") if order_items.empty?
+    end
 
       
   end
