@@ -27,8 +27,8 @@ user = User.create!(
   family_name: '専修',
   given_name: '太郎',
   email: 'buyer@minizon.com',
-  password: 'minizon1',
-  password_confirmation: 'minizon1',
+  password: 'minizon!',
+  password_confirmation: 'minizon!',
   address: '〒214-0033 神奈川県川崎市多摩区東三田２丁目１−１',
   phonenumber: '09012345678',
   status: 1  # 購入者
@@ -41,8 +41,8 @@ seller = User.create!(
   family_name: '出品者',
   given_name: '太郎',
   email: 'seller@minizon.com',
-  password: 'minizon1',
-  password_confirmation: 'minizon1',
+  password: 'minizon!',
+  password_confirmation: 'minizon!',
   address: '〒163-8001 東京都新宿区西新宿２丁目８−１',
   phonenumber: '09087654321',
   status: 2  # 出品者
@@ -54,8 +54,8 @@ seller = User.create!(
   family_name: '出品者',
   given_name: '次郎',
   email: 'seller2@minizon.com',
-  password: 'minizon1',
-  password_confirmation: 'minizon1',
+  password: 'minizon!',
+  password_confirmation: 'minizon!',
   address: '〒100-8929 東京都千代田区霞が関２丁目１−１',
   phonenumber: '09087654321',
   status: 2  # 出品者
@@ -67,8 +67,8 @@ seller = User.create!(
   family_name: '神田',
   given_name: '太郎',
   email: 'seller3@minizon.com',
-  password: 'minizon1',
-  password_confirmation: 'minizon1',
+  password: 'minizon!',
+  password_confirmation: 'minizon!',
   address: '〒101-8425 東京都千代田区神田神保町３丁目８',
   phonenumber: '09087654321',
   status: 2  # 出品者

@@ -3,23 +3,22 @@ class OrdersController < ApplicationController
     before_action :check_buyer, only: [:create]
     before_action :check_seller, only: [:manage_orders]
     
+  
     def new
       @cart = current_user.cart
       @order = Order.new
       @cart_items = @cart.cart_items
-      
-      # カート内の商品が現在の価格と一致するか確認
-      @cart_items.each do |cart_item|
-        current_price = cart_item.item.price
-        if cart_item.price != current_price
-          # 価格が変更されている場合、価格を更新し、警告メッセージを表示
-          cart_item.update(price: current_price)
-          flash[:alert] = "カート内の商品価格が変更されました。再度注文をお願いします。"
-          redirect_to cart_path and return
-        end
-      end
+           # カート内の商品が現在の価格と一致するか確認
+           @cart_items.each do |cart_item|
+            current_price = cart_item.item.price
+            if cart_item.price != current_price
+              # 価格が変更されている場合、価格を更新し、警告メッセージを表示
+              cart_item.update(price: current_price)
+              flash[:alert] = "カート内の商品価格が変更されました。再度注文をお願いします。"
+              redirect_to cart_path and return
+            end
+          end
     end
-    
   
     def create
       @order = Order.new(order_params)
@@ -29,10 +28,9 @@ class OrdersController < ApplicationController
       # カートアイテムを注文アイテムとして追加
       current_user.cart.cart_items.each do |cart_item|
         current_price = cart_item.item.price
-        total_price = current_price * cart_item.quantity # 小計を計算
-    
-        if cart_item.price != total_price
-          cart_item.update(price: current_price) # 価格を更新
+        if cart_item.price != current_price
+          # 商品の単価が変更された場合のみエラーを出す
+          cart_item.update(price: current_price)  # 価格を更新
           flash[:alert] = "商品の価格が変更されました。再度注文をお願いします。"
           redirect_to cart_path and return
         end
@@ -40,15 +38,9 @@ class OrdersController < ApplicationController
         @order.order_items.build(
           item: cart_item.item,
           quantity: cart_item.quantity,
-          price: current_price,
+          price: current_price, # 商品の現在の価格を保存
           delivery: 1
         )
-      end
-    
-      # `order_items` が作成されない場合
-      if @order.order_items.empty?
-        flash[:alert] = "選択した商品がありません。"
-        redirect_to cart_path and return
       end
     
       if @order.save
@@ -75,8 +67,6 @@ class OrdersController < ApplicationController
         render :new
       end
     end
-    
-    
     
       
   

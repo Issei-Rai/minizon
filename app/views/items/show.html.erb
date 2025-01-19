@@ -1,3 +1,7 @@
+<% content_for :page_specific_css do %>
+  <%= stylesheet_link_tag 'item' %>
+<% end %>
+
 <h1><%= @item.name %></h1>
 <div class ="favorite">
   <% if current_user && !current_admin %> 
@@ -15,7 +19,7 @@
 
 <div class="image">
   <% if @item.item_picture.attached? %>
-  <%= image_tag @item.item_picture.variant(resize:"128x128") %>
+  <%= image_tag @item.item_picture.variant(resize:"300x300") %>
   <% end %>
 </div>
 <table class="attr">

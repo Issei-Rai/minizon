@@ -1,0 +1,58 @@
+/* 商品名 */
+h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #333;
+  }
+  
+  /* お気に入りセクション */
+  .favorite {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #ff9800;
+  }
+  
+  .favorite a {
+    text-decoration: none;
+    color: #007bff;
+  }
+  
+  /* 画像 */
+  .image img {
+    display: block;
+    margin: 0 auto;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+  }
+  
+  /* 商品属性テーブル */
+  table.attr {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+  }
+  
+  table.attr th, table.attr td {
+    border: 1px solid #ddd;
+    padding: 0.8rem;
+    text-align: left;
+  }
+  
+  table.attr th {
+    background-color: #f8f8f8;
+    font-weight: bold;
+  }
+  
+  /* レビューセクション */
+  .review {
+    margin-bottom: 2rem;
+  }
+  
+  .review a {
+    text-decoration: none;
+    color: #007bff;
+  }
+  
+
+  

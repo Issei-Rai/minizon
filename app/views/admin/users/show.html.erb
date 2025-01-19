@@ -52,7 +52,9 @@
 <% end %>
 
 <% if @user.status == 1 %> <!-- 購入者の場合のみ注文履歴を表示 -->
-  <h2>注文履歴</h2>
+<h2>注文履歴</h2>
+<% if @user.orders.any? %>
+  
   <table class="table table-bordered">
     <thead>
       <tr>
@@ -109,6 +111,9 @@
       <% end %>
     </tbody>
   </table>
+  <% else %>
+  <p>注文はありません。</p>
+  <% end %>
 <% end %>
 
 

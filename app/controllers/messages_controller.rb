@@ -11,7 +11,7 @@ class MessagesController < ApplicationController
     end
   
       if @message.save
-        redirect_to room_path(@room), notice: 'メッセージが送信されました'
+        redirect_to room_path(@room), notice: '問い合わせ内容が送信されました'
       else
         render 'rooms/show'
       end

@@ -4,7 +4,7 @@
 
 <% @categories.each do |category| %>
   <h2><%= category.name %> の人気商品</h2>
-  <% popular_items = category.popular_items.order(:id).limit(3) %> <!-- 3つの人気商品をID順で表示 -->
+  <% popular_items = category.popular_items.where(status: 1).order(:id).limit(3) %> <!-- 3つの人気商品をID順で表示 -->
   
   <% if popular_items.present? %>
     <div class="product-grid">

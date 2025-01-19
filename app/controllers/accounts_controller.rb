@@ -8,7 +8,9 @@ class AccountsController < ApplicationController
     def create
         @user = User.new(params[:account])
         if @user.save
-          redirect_to root_path, notice: 'アカウントが作成されました。'
+                # アカウント作成後、自動でログイン
+          cookies.signed[:user_id] = { value: @user.id, expires: 1.hour.from_now }
+          redirect_to appropriate_path(@user), notice: 'アカウントが作成され、ログインしました！'
         else
           render :new
         end
@@ -58,6 +60,16 @@ class AccountsController < ApplicationController
           @room = Room.new
           @entry = Entry.new
         end
+      end
+    end
+    
+    def appropriate_path(user)
+      if user.status == 1
+        root_path
+      elsif user.status == 2
+        seller_top_path
+      else
+        root_path
       end
     end
 

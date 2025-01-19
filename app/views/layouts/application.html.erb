@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= @page_title || "Minizon" %></title>
+    <title><%= @page_title || "SenMall" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -15,18 +15,20 @@
       <header>
         <%= render "shared/header" %>
       </header>
-      <main>
-        <% flash.each do |key, message| %>
-          <p class="<%= key %>"><%= message %></p>
-        <% end %>
+      <div class="main-content">
+        <main>
+          <% flash.each do |key, message| %>
+            <p class="<%= key %>"><%= message %></p>
+          <% end %>
 
-        <%= yield %>
-      </main>
-      <aside id="sidebar">
-        <% unless current_page?(login_path) %>
-          <%= render "shared/sidebar" %>
-        <% end %>
-      </aside>
+          <%= yield %>
+        </main>
+        <aside id="sidebar">
+          <% unless current_page?(login_path) %>
+            <%= render "shared/sidebar" %>
+          <% end %>
+        </aside>
+      </div>
       <footer>
         <%= render "shared/footer" %>
       </footer>
